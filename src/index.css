@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Archivo:wght@400;600&family=DM+Mono&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --acid: #7fff00;
+  --void: #050805;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--void);
+  overflow-x: hidden;
+}
+
+body {
+  cursor: auto;
+  overflow-x: hidden;
+  background: var(--void);
+  color: #e8f0e8;
+}
+
+#hero,
+#music,
+#gigs,
+#social,
+#dfta-gigs {
+  scroll-margin-top: 108px;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+::selection {
+  background: #7fff00;
+  color: #050805;
+}
+
+::-webkit-scrollbar {
+  width: 2px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--void);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e3d1e;
+}
+
+body.cursor-hover .cursor-ring {
+  width: 3.5rem;
+  height: 3.5rem;
+  opacity: 0.6;
+}
+
+@media (max-width: 767px) {
+  #hero,
+  #music,
+  #gigs,
+  #social,
+  #dfta-gigs {
+    scroll-margin-top: 72px;
+  }
+}

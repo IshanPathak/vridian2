@@ -1,0 +1,12 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Client-side routes (/dfta, /admin) — serve index.html for direct links & refresh
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
