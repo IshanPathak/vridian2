@@ -17,22 +17,34 @@
 
 html {
   background: var(--void);
-  overflow-x: hidden;
+  max-width: 100%;
 }
 
 body {
   cursor: auto;
   overflow-x: hidden;
+  overflow-x: clip;
   background: var(--void);
   color: #e8f0e8;
+  max-width: 100%;
+}
+
+#root {
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 #hero,
 #music,
+#discography,
+#mixes,
 #gigs,
 #social,
-#dfta-gigs {
-  scroll-margin-top: 108px;
+#dfta-gigs,
+#dfta-chapters,
+#dfta-posters,
+#dfta-reel {
+  scroll-margin-top: 72px;
 }
 
 body::before {
@@ -40,7 +52,7 @@ body::before {
   position: fixed;
   inset: 0;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-  opacity: 0.03;
+  opacity: 0.018;
   pointer-events: none;
   z-index: 9999;
 }
@@ -52,6 +64,7 @@ body::before {
 
 ::-webkit-scrollbar {
   width: 2px;
+  height: 0;
 }
 
 ::-webkit-scrollbar-track {
@@ -69,11 +82,73 @@ body.cursor-hover .cursor-ring {
 }
 
 @media (max-width: 767px) {
+  /* GigBanner (~28px) + Nav (~44px) fixed chrome */
   #hero,
   #music,
+  #discography,
+  #mixes,
   #gigs,
   #social,
-  #dfta-gigs {
-    scroll-margin-top: 72px;
+  #dfta-gigs,
+  #dfta-chapters,
+  #dfta-posters,
+  #dfta-reel {
+    scroll-margin-top: 96px;
   }
+}
+
+@keyframes vr-marquee-scroll {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+.vr-marquee {
+  animation: vr-marquee-scroll 38s linear infinite;
+}
+
+.vr-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vr-marquee {
+    animation: none;
+  }
+}
+
+/* ── split-text reveal ─────────────────────────────────────── */
+
+.vr-split { display: block; }
+
+.vr-split__u {
+  display: inline-block;
+  white-space: pre;
+  opacity: 0;
+  transform: translate3d(0, 0.5em, 0);
+  transition:
+    opacity 0.62s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.62s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.vr-split.is-in .vr-split__u {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vr-split__u {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+.vr-bio-head {
+  font-size: clamp(34px, 5.4vw, 88px);
+  max-width: 18ch;
+}
+
+.vr-row-head {
+  font-size: clamp(30px, 4.6vw, 76px);
 }

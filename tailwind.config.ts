@@ -18,6 +18,7 @@ export default {
         'dfta-bg': '#0f0a05',
         'dfta-warm': '#3d1a00',
         'dfta-orange': '#e05a1a',
+        'dfta-ink': '#07090a',
       },
       fontFamily: {
         display: ['Bebas Neue', 'sans-serif'],

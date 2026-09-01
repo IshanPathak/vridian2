@@ -1,1 +1,10 @@
-export type { Release, Gig, MixLink, Post, SocialLink, ArtistInfo, SiteContent } from './content'
+export type {
+  Release,
+  Gig,
+  MixLink,
+  Post,
+  SocialLink,
+  ArtistInfo,
+  SiteContent,
+  BannerConfig,
+} from './content'

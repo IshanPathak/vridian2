@@ -1,14 +1,16 @@
-export type SitePage = 'home' | 'dfta' | 'admin'
+export type SitePage = 'home' | 'dfta' | 'admin' | 'learn'
 
 export function getPageFromPath(pathname: string): SitePage {
   if (pathname === '/admin' || pathname.startsWith('/admin/')) return 'admin'
   if (pathname === '/dfta' || pathname.startsWith('/dfta/')) return 'dfta'
+  if (pathname === '/learn' || pathname.startsWith('/learn/')) return 'learn'
   return 'home'
 }
 
 export function pathForPage(page: SitePage): string {
   if (page === 'dfta') return '/dfta'
   if (page === 'admin') return '/admin'
+  if (page === 'learn') return '/learn'
   return '/'
 }
 

@@ -104,8 +104,13 @@ export function useScrollHero({ sectionRef, pinRef, canvasRef, isMobile }: Props
         canvas.width = window.innerWidth
         canvas.height = window.innerHeight
       }
+      let resizeRaf = 0
+      const onResize = () => {
+        if (resizeRaf) cancelAnimationFrame(resizeRaf)
+        resizeRaf = requestAnimationFrame(resize)
+      }
       resize()
-      window.addEventListener('resize', resize)
+      window.addEventListener('resize', onResize, { passive: true })
 
       const state = { progress: 0 }
       drawFrame(ctx, canvas.width, canvas.height, 0)
@@ -122,7 +127,8 @@ export function useScrollHero({ sectionRef, pinRef, canvasRef, isMobile }: Props
       })
 
       return () => {
-        window.removeEventListener('resize', resize)
+        window.removeEventListener('resize', onResize)
+        if (resizeRaf) cancelAnimationFrame(resizeRaf)
         tween?.scrollTrigger?.kill()
       }
     }

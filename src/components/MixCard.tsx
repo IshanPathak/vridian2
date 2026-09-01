@@ -30,6 +30,7 @@ export default function MixCard({ mix, active, onSelect }: Props) {
               src={mix.imageUrl}
               alt=""
               loading="lazy"
+              decoding="async"
               onError={() => setImgFailed(true)}
               className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
             />

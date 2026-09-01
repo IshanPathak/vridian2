@@ -33,8 +33,8 @@ function ReleaseCard({ release, index }: { release: Release; index: number }) {
       onMouseMove={onMove}
       onMouseLeave={onLeave}
       data-hover
-      className="group relative aspect-[3/4] border border-green-dark bg-void overflow-hidden cursor-pointer transition-[border-color,box-shadow] duration-300 hover:border-acid hover:shadow-[0_0_30px_rgba(127,255,0,0.08)]"
-      style={{ transformStyle: 'preserve-3d', transition: 'transform 0.2s ease, border-color 0.3s, box-shadow 0.3s' }}
+      className="group relative aspect-[3/4] rounded-2xl md:rounded-3xl bg-void overflow-hidden cursor-pointer transition-[box-shadow] duration-300 hover:shadow-[0_0_40px_rgba(127,255,0,0.1)]"
+      style={{ transformStyle: 'preserve-3d', transition: 'transform 0.2s ease, box-shadow 0.3s' }}
       onClick={() => window.open(link, '_blank', 'noopener,noreferrer')}
     >
       <ReleaseCover title={release.title} index={index} imageUrl={release.imageUrl} />
@@ -73,33 +73,42 @@ export default function Releases() {
   const { artist, releases } = content
 
   return (
-    <section id="releases" className="bg-deep px-[8vw] pt-[15vh] pb-[10vh]">
-      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-10">
-        <div>
-          <span className="block font-mono text-[10px] tracking-[0.25em] uppercase text-acid mb-3">
+    <section
+      id="releases"
+      className="bg-deep px-[5vw] sm:px-[6vw] pt-[14vh] pb-[10vh]"
+    >
+      <div className="mx-auto w-full max-w-[1400px]">
+        <div className="flex flex-col items-center text-center gap-4 mb-12">
+          <span className="block font-mono text-[10px] tracking-[0.25em] uppercase text-acid">
             Discography
           </span>
-          <h2 className="font-display text-white leading-[0.9]" style={{ fontSize: 'clamp(40px, 6vw, 90px)' }}>
+          <h2
+            className="font-display text-white leading-[0.9]"
+            style={{ fontSize: 'clamp(38px, 7vw, 92px)' }}
+          >
             Music
           </h2>
-          <p className="font-mono text-[11px] text-green-muted mt-4 max-w-md tracking-wide">
+          <p className="font-mono text-[11px] text-green-muted max-w-md tracking-wide">
             Releases &amp; records — click any card to listen
           </p>
+          <a
+            href={artist.bandcamp}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-2 font-mono text-[10px] tracking-widest uppercase text-green-muted hover:text-acid transition-colors border border-green-dark hover:border-acid px-4 py-2"
+          >
+            All on Bandcamp ↗
+          </a>
         </div>
-        <a
-          href={artist.bandcamp}
-          target="_blank"
-          rel="noreferrer"
-          className="font-mono text-[10px] tracking-widest uppercase text-green-muted hover:text-acid transition-colors border border-green-dark hover:border-acid px-4 py-2 self-start"
-        >
-          All on Bandcamp ↗
-        </a>
-      </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-5">
-        {releases.map((r, i) => (
-          <ReleaseCard key={r.title} release={r} index={i} />
-        ))}
+        <div
+          className="grid gap-4 md:gap-5 justify-center"
+          style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(240px, 100%), 1fr))' }}
+        >
+          {releases.map((r, i) => (
+            <ReleaseCard key={r.title} release={r} index={i} />
+          ))}
+        </div>
       </div>
     </section>
   )

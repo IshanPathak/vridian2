@@ -6,3 +6,6 @@ dist
 .env.*
 !.env.example
 tsconfig.tsbuildinfo
+DFTA-20260806T041226Z-1-001/
+_preview-src.tgz
+vite.config.ts.timestamp-*.mjs

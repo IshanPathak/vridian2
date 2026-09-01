@@ -16,9 +16,11 @@ gsap.registerPlugin(ScrollTrigger)
 
 interface Props {
   isMobile: boolean
+  onLoadProgress?: (pct: number) => void
+  onReady?: () => void
 }
 
-export default function DftaHero({ isMobile }: Props) {
+export default function DftaHero({ isMobile, onLoadProgress, onReady }: Props) {
   const sectionRef = useRef<HTMLElement>(null)
   const pinRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -31,26 +33,32 @@ export default function DftaHero({ isMobile }: Props) {
   const scrollDistance = isMobile ? DFTA_SCROLL_DISTANCE_MOBILE : DFTA_SCROLL_DISTANCE
 
   useEffect(() => {
+    if (isMobile) {
+      onLoadProgress?.(100)
+      onReady?.()
+      return
+    }
     const cancel = preloadFrames(
-      () => {},
+      (pct) => onLoadProgress?.(Math.round(pct * 100)),
       (loaded) => {
         setFrames(loaded)
         setReady(true)
+        onReady?.()
       },
     )
     return cancel
-  }, [])
+  }, [isMobile, onLoadProgress, onReady])
 
   useEffect(() => {
-    if (!ready) return
+    if (!ready || isMobile) return
     requestAnimationFrame(() => refreshScroll())
-  }, [ready])
+  }, [ready, isMobile])
 
   useFrameSequence({
     sectionRef,
     pinRef,
     canvasRef,
-    frames,
+    frames: isMobile ? [] : frames,
     totalFrames: DFTA_TOTAL_FRAMES,
     scrollDistance,
     scrub: DFTA_SCRUB,
@@ -58,7 +66,7 @@ export default function DftaHero({ isMobile }: Props) {
   })
 
   useEffect(() => {
-    if (!ready || !sectionRef.current || !contentRef.current || !overlayRef.current) return
+    if (isMobile || !ready || !sectionRef.current || !contentRef.current || !overlayRef.current) return
 
     const end = frameScrollEnd(scrollDistance)
     const base = {
@@ -68,16 +76,24 @@ export default function DftaHero({ isMobile }: Props) {
       scrub: DFTA_SCRUB,
     }
 
-    gsap.fromTo(contentRef.current, { opacity: 1, y: 0 }, { opacity: 0, y: -36, scrollTrigger: base })
-    gsap.fromTo(overlayRef.current, { opacity: 1 }, { opacity: 0.55, scrollTrigger: base })
-    gsap.to('.dfta-scroll-hint', {
+    const t1 = gsap.fromTo(contentRef.current, { opacity: 1, y: 0 }, { opacity: 0, y: -36, scrollTrigger: base })
+    const t2 = gsap.fromTo(overlayRef.current, { opacity: 1 }, { opacity: 0.55, scrollTrigger: base })
+    const t3 = gsap.to('.dfta-scroll-hint', {
       opacity: 0,
       scrollTrigger: {
         ...base,
         end: 'top top+=12%',
       },
     })
-  }, [ready, scrollDistance])
+    return () => {
+      t1.scrollTrigger?.kill()
+      t2.scrollTrigger?.kill()
+      t3.scrollTrigger?.kill()
+      t1.kill()
+      t2.kill()
+      t3.kill()
+    }
+  }, [ready, scrollDistance, isMobile])
 
   return (
     <section ref={sectionRef} className="relative bg-dfta-bg">
@@ -92,7 +108,7 @@ export default function DftaHero({ isMobile }: Props) {
           <canvas ref={canvasRef} className="absolute inset-0 w-full h-full block" />
         )}
 
-        {!ready && (
+        {!isMobile && !ready && (
           <div className="absolute inset-0 bg-dfta-bg flex items-center justify-center z-20">
             <p className="font-mono text-[10px] tracking-[0.25em] uppercase text-amber/50">Loading</p>
           </div>
@@ -110,11 +126,18 @@ export default function DftaHero({ isMobile }: Props) {
           }}
         />
 
-        <div ref={contentRef} className="absolute bottom-[12vh] left-[8vw] z-10 max-w-4xl">
+        <div
+          ref={contentRef}
+          className={`absolute z-10 max-w-4xl ${
+            isMobile
+              ? 'bottom-[10vh] left-4 right-4'
+              : 'bottom-[12vh] left-[8vw]'
+          }`}
+        >
           <h1
             className="font-display leading-[0.88] tracking-wide"
             style={{
-              fontSize: 'clamp(52px, 10vw, 140px)',
+              fontSize: isMobile ? 'clamp(44px, 12vw, 72px)' : 'clamp(52px, 10vw, 140px)',
               color: '#e05a1a',
               textShadow: '0 0 40px rgba(224,90,26,0.25)',
             }}
@@ -125,13 +148,15 @@ export default function DftaHero({ isMobile }: Props) {
           </h1>
         </div>
 
-        <div className="dfta-scroll-hint absolute bottom-10 right-[8vw] flex flex-col items-center gap-2.5 z-10">
-          <span className="font-mono text-[9px] tracking-[0.25em] uppercase text-amber/50">Scroll</span>
-          <div
-            className="w-px h-14 relative overflow-hidden"
-            style={{ background: 'linear-gradient(to bottom, #e05a1a, transparent)' }}
-          />
-        </div>
+        {!isMobile && (
+          <div className="dfta-scroll-hint absolute bottom-10 right-[8vw] flex flex-col items-center gap-2.5 z-10">
+            <span className="font-mono text-[9px] tracking-[0.25em] uppercase text-amber/50">Scroll</span>
+            <div
+              className="w-px h-14 relative overflow-hidden"
+              style={{ background: 'linear-gradient(to bottom, #e05a1a, transparent)' }}
+            />
+          </div>
+        )}
       </div>
     </section>
   )

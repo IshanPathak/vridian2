@@ -46,13 +46,6 @@ export default function Hero({ isMobile }: Props) {
       { opacity: 0.4, scrollTrigger: base },
     )
 
-    gsap.to('.hero-scroll-hint', {
-      opacity: 0,
-      scrollTrigger: {
-        ...base,
-        end: 'top top+=12%',
-      },
-    })
   }, [isMobile])
 
   return (
@@ -74,34 +67,25 @@ export default function Hero({ isMobile }: Props) {
           className="absolute inset-0 pointer-events-none"
           style={{
             background: `
-              linear-gradient(to right, rgba(5,8,5,0.82) 0%, rgba(5,8,5,0.4) 45%, rgba(5,8,5,0.05) 100%),
-              linear-gradient(to top, rgba(5,8,5,0.9) 0%, transparent 35%)
+              radial-gradient(ellipse at 50% 58%, rgba(5,8,5,0.10) 0%, rgba(5,8,5,0.78) 78%),
+              linear-gradient(to top, rgba(5,8,5,0.92) 0%, transparent 45%)
             `,
           }}
         />
 
-        <div ref={contentRef} className="hero-content absolute bottom-[12vh] left-[8vw] z-10">
-          <span className="block font-mono text-[10px] tracking-[0.25em] uppercase text-acid mb-4">
-            New Delhi — Melodic Techno
-          </span>
+        <div
+          ref={contentRef}
+          className="hero-content absolute inset-x-0 top-1/2 -translate-y-1/2 z-10
+                     flex flex-col items-center justify-center text-center px-[6vw]"
+        >
           <h1
             className="font-display leading-[0.85] tracking-wide text-white/90"
-            style={{ fontSize: 'clamp(100px, 18vw, 260px)' }}
+            style={{ fontSize: 'clamp(56px, 15vw, 240px)' }}
           >
             VRIDIAN
           </h1>
-          <p className="font-mono text-[11px] tracking-[0.2em] uppercase text-green-muted mt-4">
-            Melancholic Melodies / Driving Grooves
-          </p>
         </div>
 
-        <div className="hero-scroll-hint absolute bottom-10 right-[8vw] flex flex-col items-center gap-2.5 z-10">
-          <span className="font-mono text-[9px] tracking-[0.25em] uppercase text-green-muted">Scroll</span>
-          <div
-            className="w-px h-14 relative overflow-hidden"
-            style={{ background: 'linear-gradient(to bottom, #7fff00, transparent)' }}
-          />
-        </div>
       </div>
     </section>
   )

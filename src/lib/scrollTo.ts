@@ -6,7 +6,11 @@ export function setLenis(lenis: Lenis | null) {
   lenisRef = lenis
 }
 
-const NAV_OFFSET = 108
+export function getLenis() {
+  return lenisRef
+}
+
+const NAV_OFFSET = 72
 
 export function scrollToSection(id: string) {
   const el = document.getElementById(id)

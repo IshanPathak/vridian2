@@ -66,8 +66,13 @@ export function useFrameSequence({
       drawCover(ctx, frames[currentFrameRef.current], canvas.width, canvas.height, crop)
     }
 
+    let resizeRaf = 0
+    const onResize = () => {
+      if (resizeRaf) cancelAnimationFrame(resizeRaf)
+      resizeRaf = requestAnimationFrame(resize)
+    }
     resize()
-    window.addEventListener('resize', resize)
+    window.addEventListener('resize', onResize, { passive: true })
 
     const state = { frame: 0 }
     drawCover(ctx, frames[0], canvas.width, canvas.height, crop)
@@ -94,7 +99,8 @@ export function useFrameSequence({
     })
 
     return () => {
-      window.removeEventListener('resize', resize)
+      window.removeEventListener('resize', onResize)
+      if (resizeRaf) cancelAnimationFrame(resizeRaf)
       tween.scrollTrigger?.kill()
     }
   }, [sectionRef, pinRef, canvasRef, frames, totalFrames, scrollDistance, scrub, crop])

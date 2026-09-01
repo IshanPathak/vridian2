@@ -30,13 +30,13 @@ export default function Mixes() {
 
       <MixPlayerModal mix={activeMix} onClose={() => setActiveMix(null)} />
 
-      <div className="relative z-10 px-[8vw] w-full max-w-5xl">
+      <div className="relative z-10 px-[5vw] sm:px-[6vw] w-full max-w-5xl mx-auto flex flex-col items-center text-center">
         <span className="block font-mono text-[10px] tracking-[0.25em] uppercase text-green-muted mb-4">
           Mixes
         </span>
         <h2
           className="font-display text-white/90 leading-[0.9] mb-4"
-          style={{ fontSize: 'clamp(40px, 6vw, 90px)' }}
+          style={{ fontSize: 'clamp(38px, 7vw, 92px)' }}
         >
           Mixes
         </h2>
@@ -51,7 +51,7 @@ export default function Mixes() {
           </a>
         </p>
 
-        <div className="mb-12">
+        <div className="mb-12 w-full">
           <p className="font-mono text-[9px] tracking-[0.2em] uppercase text-green-muted mb-3">
             Full archive — SoundCloud playlist
           </p>
@@ -67,7 +67,10 @@ export default function Mixes() {
           Sets &amp; recordings
         </p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div
+          className="grid gap-5 w-full justify-center"
+          style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(260px, 100%), 1fr))' }}
+        >
           {mixes.map((mix) => (
             <MixCard
               key={`${mix.title}-${mix.href}`}

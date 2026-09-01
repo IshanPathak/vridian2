@@ -16,6 +16,10 @@ function isEmbeddedView() {
 
 export function useLenis() {
   useEffect(() => {
+    // Skip refreshes caused only by the mobile browser chrome hiding/showing —
+    // same content, no need to re-measure every pinned/scrubbed section.
+    ScrollTrigger.config({ ignoreMobileResize: true })
+
     if (isEmbeddedView()) {
       ScrollTrigger.refresh()
       return

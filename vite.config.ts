@@ -3,7 +3,8 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   plugins: [react()],
-  publicDir: 'assets',
+  // Default `public/` — DFTA media lives at public/assets/dfta/ (served as /assets/dfta/…)
+  publicDir: 'public',
   server: {
     fs: {
       allow: ['.'],

@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { canEmbed, detectPlatform, youTubeStartLabel } from '../lib/mediaEmbeds'
+import { safeUrl } from '../lib/safeUrl'
 import type { MixLink } from '../types/content'
 import MediaEmbed from './MediaEmbed'
 
@@ -92,9 +93,9 @@ export default function MixPlayerModal({ mix, onClose }: Props) {
               )}
 
               <a
-                href={mix.href}
+                href={safeUrl(mix.href, '#')}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-block mt-4 font-mono text-[9px] tracking-widest uppercase text-green-muted hover:text-acid transition-colors"
               >
                 Open on platform ↗

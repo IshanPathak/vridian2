@@ -4,9 +4,9 @@ import { MIX_ART, SOUNDCLOUD, YOUTUBE, youTubeThumb } from './mediaEmbeds'
 export const DEFAULT_CONTENT: SiteContent = {
   artist: {
     name: 'VRIDIAN',
-    realName: 'Vir RC',
+    realName: 'VRC',
     city: 'New Delhi, India',
-    bio: 'VRIDIAN is an electronic music project based out of New Delhi, India. Being the alias of music producer Vir RC, this project has a penchant for atmospheric, emotive and groovy electronic music. Inspired by a wide range of musical influences, VRIDIAN has released on imprints such as Manjumasi, Traum Schallplatten & Qilla Records.',
+    bio: 'Your friendly neighborhood producer. Comic-book nerd, rock kid, dancefloor + car stereo. Don’t Feed The Animals. Records on Manjumasi, Traum, Qilla & more.',
     email: 'vridianmusic@gmail.com',
     booking: 'mallika@lineout.in',
     fanlink: 'https://fanlink.tv/vridianmusic',
@@ -136,9 +136,16 @@ export const DEFAULT_CONTENT: SiteContent = {
     },
   ],
   posts: [],
-  vridianGigs: [],
+  vridianGigs: [
+    { date: '11.09.26', artists: 'VRIDIAN × SOIRI × NICHOLAS', venue: 'Khar Social, Mumbai', time: '21:00', past: false },
+    { date: '04.09.26', artists: 'VRIDIAN × RASAAYAN', venue: 'The Daily All Day, Pune', time: '21:00', past: false },
+    { date: '27.03.26', artists: 'VRIDIAN × TASNNEEM', venue: 'Summer House Café, New Delhi', time: '21:00', past: true },
+    { date: '26.04.25', artists: 'VRIDIAN × KAMARI b2b MUDEE', venue: 'Bud&Loft', time: '', past: true },
+  ],
   dftaGigs: [
-    { date: '27.03.26', artists: 'VRIDIAN × TASNNEEM', venue: 'Summer House Café, New Delhi', time: '21:00', past: false },
+    { date: '11.09.26', artists: 'VRIDIAN × SOIRI × NICHOLAS', venue: 'Khar Social, Mumbai', time: '21:00', past: false },
+    { date: '04.09.26', artists: 'VRIDIAN × RASAAYAN', venue: 'The Daily All Day, Pune', time: '21:00', past: false },
+    { date: '27.03.26', artists: 'VRIDIAN × TASNNEEM', venue: 'Summer House Café, New Delhi', time: '21:00', past: true },
     { date: '26.04.25', artists: 'VRIDIAN × KAMARI b2b MUDEE', venue: 'Bud&Loft', time: '', past: true },
   ],
   socialLinks: [
@@ -151,4 +158,8 @@ export const DEFAULT_CONTENT: SiteContent = {
     { label: 'RA', href: 'https://ra.co/dj/vridianmusic' },
     { label: 'Instagram', href: 'https://instagram.com/vridianmusic' },
   ],
+  banner: {
+    enabled: true,
+    showGigs: true,
+  },
 }

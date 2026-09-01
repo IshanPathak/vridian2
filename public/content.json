@@ -1,0 +1,230 @@
+{
+  "artist": {
+    "name": "VRIDIAN",
+    "realName": "Vir RC",
+    "city": "New Delhi, India",
+    "bio": "VRIDIAN is an electronic music project based out of New Delhi, India. Being the alias of music producer Vir RC, this project has a penchant for atmospheric, emotive and groovy electronic music. Inspired by a wide range of musical influences, VRIDIAN has released on imprints such as Manjumasi, Traum Schallplatten & Qilla Records.",
+    "email": "vridianmusic@gmail.com",
+    "booking": "mallika@lineout.in",
+    "fanlink": "https://fanlink.tv/vridianmusic",
+    "linktree": "https://linktr.ee/vridianmusic",
+    "soundcloud": "https://soundcloud.com/vridianmusic",
+    "beatport": "https://www.beatport.com/artist/vridianmusic/615674",
+    "ra": "https://ra.co/dj/vridianmusic",
+    "spotify": "https://open.spotify.com/artist/3Zx2iFvctTGCw14cmQMyQM",
+    "bandcamp": "https://vridianmusic.bandcamp.com",
+    "instagram": "https://instagram.com/vridianmusic"
+  },
+  "releases": [
+    {
+      "title": "Echoes 2",
+      "type": "Track",
+      "label": "Air Texture",
+      "year": "2026",
+      "url": "https://airtexture.bandcamp.com/album/dina-presents-rituals",
+      "imageUrl": "https://f4.bcbits.com/img/a0321673866_10.jpg"
+    },
+    {
+      "title": "Thunderworm",
+      "type": "Single",
+      "label": "VRIDIAN",
+      "year": "2025",
+      "url": "https://vridianmusic.bandcamp.com/track/thunderworm-original-mix",
+      "imageUrl": "https://f4.bcbits.com/img/a2157483552_10.jpg"
+    },
+    {
+      "title": "Imaginary Friend",
+      "type": "Single",
+      "label": "Amaylia Records",
+      "year": "2024",
+      "collab": "w/ Olt Voct",
+      "url": "https://amayliarecords.bandcamp.com/track/olt-voct-vridian-imaginary-friend-amaylia022",
+      "imageUrl": "https://f4.bcbits.com/img/a0444424580_10.jpg"
+    },
+    {
+      "title": "Khyber",
+      "type": "EP",
+      "label": "Qilla Records",
+      "year": "2022",
+      "url": "https://vridianmusic.bandcamp.com/album/khyber",
+      "imageUrl": "https://f4.bcbits.com/img/a2036439249_10.jpg"
+    },
+    {
+      "title": "Instant Transmission",
+      "type": "Vinyl EP",
+      "label": "Manjumasi",
+      "year": "2022",
+      "collab": "w/ Atish",
+      "url": "https://www.beatport.com/release/instant-transmission/3743458",
+      "imageUrl": "https://f4.bcbits.com/img/a3024133367_10.jpg"
+    },
+    {
+      "title": "Silverfish",
+      "type": "EP",
+      "label": "Manjumasi",
+      "year": "2021",
+      "url": "https://manjumasi.bandcamp.com/album/silverfish",
+      "imageUrl": "https://f4.bcbits.com/img/a0769791989_10.jpg"
+    },
+    {
+      "title": "Knowbot",
+      "type": "EP",
+      "label": "Qilla Records",
+      "year": "2019",
+      "url": "https://www.beatport.com/release/knowbot/2728977",
+      "imageUrl": "https://cdn-images.dzcdn.net/images/cover/f4a446b3c49ef5d4353e3c641f2be8c9/1000x1000-000000-80-0-0.jpg"
+    },
+    {
+      "title": "Fragments",
+      "type": "EP",
+      "label": "Nie Wieder Schlafen",
+      "year": "2019",
+      "url": "https://niewiederschlafen.bandcamp.com/album/fragments-2",
+      "imageUrl": "https://f4.bcbits.com/img/a0232794726_10.jpg"
+    }
+  ],
+  "mixes": [
+    {
+      "title": "No Photo // Just Synthesis Part 4 | DJ SET | OCT '25",
+      "href": "https://soundcloud.com/vridianmusic/no-photo-just-synthesis-part-3-dj-set-oct-25",
+      "type": "DJ Set",
+      "imageUrl": "https://i1.sndcdn.com/artworks-CVqR9AcrvPARMJHa-jmwVTw-t500x500.jpg"
+    },
+    {
+      "title": "No Photo // Just Synthesis : Part 3 | DJ SET | Sep '24",
+      "href": "https://soundcloud.com/vridianmusic/no-photo-just-synthesis-part-3-dj-set-sep-24",
+      "type": "DJ Set",
+      "imageUrl": "https://i1.sndcdn.com/artworks-sSeYDE6excXKu6bz-XhoKPg-t500x500.jpg"
+    },
+    {
+      "title": "Sunrise Techno in Delhi-NCR | AFTERLIGHT by REVE | VRIDIAN",
+      "href": "https://www.youtube.com/watch?v=lgLiWMKh3Zc&t=2617s",
+      "type": "Live Set",
+      "imageUrl": "https://i.ytimg.com/vi/lgLiWMKh3Zc/hqdefault.jpg"
+    },
+    {
+      "title": "House Cats Ep.030 — Progressive House · Dubstep · Minimal Deep Tech",
+      "href": "https://www.youtube.com/watch?v=mIhy0f3U89s&t=1596s",
+      "type": "DJ Mix",
+      "imageUrl": "https://i.ytimg.com/vi/mIhy0f3U89s/hqdefault.jpg"
+    },
+    {
+      "title": "Piknik Ep.016 — Downtempo, Electronica & Indie Sounds",
+      "href": "https://www.youtube.com/watch?v=b7h6ssH5J3s&t=1666s",
+      "type": "Podcast",
+      "imageUrl": "https://i.ytimg.com/vi/b7h6ssH5J3s/hqdefault.jpg"
+    },
+    {
+      "title": "Spellbound Mix",
+      "href": "https://soundcloud.com/vridianmusic/sets/podcasts-mixes",
+      "type": "DJ Mix",
+      "imageUrl": "https://i1.sndcdn.com/avatars-a2pdZU02pSLE6RNJ-pgXSnQ-t500x500.jpg"
+    },
+    {
+      "title": "Echoes 6",
+      "href": "https://qilla.bandcamp.com/album/forte-vol-13",
+      "type": "Track",
+      "imageUrl": "https://f4.bcbits.com/img/a4044235352_10.jpg"
+    },
+    {
+      "title": "Aardy — Basement Flow (Zokhuma & Vridian Remixes)",
+      "href": "https://www.beatport.com/search?query=Vridian+Basement+Flow",
+      "type": "Remix"
+    }
+  ],
+  "posts": [],
+  "vridianGigs": [
+    {
+      "date": "11.09.26",
+      "artists": "VRIDIAN × SOIRI × NICHOLAS",
+      "venue": "Khar Social, Mumbai",
+      "time": "21:00",
+      "past": false
+    },
+    {
+      "date": "04.09.26",
+      "artists": "VRIDIAN × RASAAYAN",
+      "venue": "The Daily All Day, Pune",
+      "time": "21:00",
+      "past": false
+    },
+    {
+      "date": "27.03.26",
+      "artists": "VRIDIAN × TASNNEEM",
+      "venue": "Summer House Café, New Delhi",
+      "time": "21:00",
+      "past": true
+    },
+    {
+      "date": "26.04.25",
+      "artists": "VRIDIAN × KAMARI b2b MUDEE",
+      "venue": "Bud&Loft",
+      "time": "",
+      "past": true
+    }
+  ],
+  "dftaGigs": [
+    {
+      "date": "11.09.26",
+      "artists": "VRIDIAN × SOIRI × NICHOLAS",
+      "venue": "Khar Social, Mumbai",
+      "time": "21:00",
+      "past": false
+    },
+    {
+      "date": "04.09.26",
+      "artists": "VRIDIAN × RASAAYAN",
+      "venue": "The Daily All Day, Pune",
+      "time": "21:00",
+      "past": false
+    },
+    {
+      "date": "27.03.26",
+      "artists": "VRIDIAN × TASNNEEM",
+      "venue": "Summer House Café, New Delhi",
+      "time": "21:00",
+      "past": true
+    },
+    {
+      "date": "26.04.25",
+      "artists": "VRIDIAN × KAMARI b2b MUDEE",
+      "venue": "Bud&Loft",
+      "time": "",
+      "past": true
+    }
+  ],
+  "socialLinks": [
+    {
+      "label": "Fanlink",
+      "href": "https://fanlink.tv/vridianmusic"
+    },
+    {
+      "label": "Linktree",
+      "href": "https://linktr.ee/vridianmusic"
+    },
+    {
+      "label": "SoundCloud",
+      "href": "https://soundcloud.com/vridianmusic"
+    },
+    {
+      "label": "Spotify",
+      "href": "https://open.spotify.com/artist/3Zx2iFvctTGCw14cmQMyQM"
+    },
+    {
+      "label": "Bandcamp",
+      "href": "https://vridianmusic.bandcamp.com"
+    },
+    {
+      "label": "Beatport",
+      "href": "https://www.beatport.com/artist/vridianmusic/615674"
+    },
+    {
+      "label": "RA",
+      "href": "https://ra.co/dj/vridianmusic"
+    },
+    {
+      "label": "Instagram",
+      "href": "https://instagram.com/vridianmusic"
+    }
+  ]
+}

@@ -3,14 +3,11 @@ import { getPageFromPath, navigateTo, type SitePage } from '../lib/routing'
 import { scrollToSection } from '../lib/scrollTo'
 
 const homeLinks = [
-  { label: 'Music', id: 'music' },
   { label: 'Gigs', id: 'gigs' },
+  { label: 'Discography', id: 'discography' },
+  { label: 'Mixes', id: 'mixes' },
+  { label: 'Classroom', id: 'learn' },
   { label: 'Social', id: 'social' },
-]
-
-const siteTabs: { page: SitePage; label: string }[] = [
-  { page: 'home', label: 'VRIDIAN' },
-  { page: 'dfta', label: "Don't Feed The Animals" },
 ]
 
 export default function Nav() {
@@ -18,7 +15,8 @@ export default function Nav() {
   const [page, setPage] = useState<SitePage>(() => getPageFromPath(window.location.pathname))
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 60)
+    const onScroll = () => setScrolled(window.scrollY > 40)
+    onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
@@ -31,56 +29,124 @@ export default function Nav() {
 
   const goSection = (id: string) => (e: MouseEvent) => {
     e.preventDefault()
+    if (id === 'learn') {
+      navigateTo('learn')
+      return
+    }
+    if (page !== 'home') {
+      navigateTo('home')
+      window.setTimeout(() => scrollToSection(id), 80)
+      return
+    }
     scrollToSection(id)
   }
 
+  const dftaActive = page === 'dfta'
+  const learnActive = page === 'learn'
+
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-[1000] transition-all duration-500
-                  ${scrolled ? 'backdrop-blur-md bg-void/85' : 'bg-void/40'}
-                  ${page === 'dfta' ? 'border-b border-dfta-warm/30' : ''}`}
+    <div
+      className={`pointer-events-auto w-full max-w-[100vw] px-3.5 sm:px-6 md:px-[8vw] py-2 sm:py-3
+                  flex items-center justify-between gap-2.5 sm:gap-3 transition-all duration-500
+                  ${
+                    scrolled
+                      ? 'bg-void/80 backdrop-blur-md border-b border-white/[0.06]'
+                      : 'bg-void/40 backdrop-blur-sm border-b border-transparent'
+                  }`}
     >
-      <div className={`px-[8vw] py-3 flex items-center gap-6 ${page === 'home' ? 'border-b border-green-dark/60' : ''}`}>
-        {siteTabs.map((tab) => (
+      <div className="flex items-center gap-2 sm:gap-3 min-w-0 shrink">
+        <div className="relative group/vrc shrink-0">
           <button
-            key={tab.page}
             type="button"
-            onClick={() => navigateTo(tab.page)}
-            className={`font-mono text-[10px] tracking-[0.18em] uppercase transition-colors duration-200
-                        ${page === tab.page
-                          ? page === 'dfta' ? 'text-dfta-orange' : 'text-acid'
-                          : page === 'dfta' ? 'text-amber/50 hover:text-dfta-orange' : 'text-green-muted hover:text-acid-dim'
+            onClick={() => navigateTo('home')}
+            className="font-display text-[22px] sm:text-2xl tracking-widest text-white hover:text-acid transition-colors
+                       min-h-11 min-w-11 inline-flex items-center"
+            aria-describedby="vrc-reveal"
+          >
+            VRC
+          </button>
+
+          <div
+            id="vrc-reveal"
+            role="tooltip"
+            className="pointer-events-none absolute left-0 top-full z-50 mt-2
+                       origin-top-left scale-95 opacity-0 translate-y-1
+                       transition-all duration-200 ease-out
+                       group-hover/vrc:opacity-100 group-hover/vrc:scale-100 group-hover/vrc:translate-y-0
+                       group-focus-within/vrc:opacity-100 group-focus-within/vrc:scale-100 group-focus-within/vrc:translate-y-0"
+          >
+            <div className="flex flex-col items-center border border-white/15 bg-void/95 px-3 py-2.5 shadow-lg shadow-black/50 backdrop-blur-md">
+              <span className="font-mono text-[9px] tracking-[0.12em] uppercase text-white/80 whitespace-nowrap">
+                Vir Rattan Chowdhry
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-0.5 pl-2 sm:pl-3 border-l border-white/15">
+          <button
+            type="button"
+            onClick={() => navigateTo('home')}
+            className={`font-mono text-[10px] sm:text-[10px] tracking-[0.12em] sm:tracking-[0.14em] uppercase
+                        min-h-9 px-2.5 sm:px-2.5 py-2 rounded-full transition-colors
+                        ${
+                          page === 'home'
+                            ? 'bg-white/10 text-acid'
+                            : 'text-white/45 hover:text-white'
                         }`}
           >
-            {tab.label}
+            Home
           </button>
-        ))}
-      </div>
-
-      {page === 'home' && (
-        <nav className="px-[8vw] py-4 flex justify-between items-center">
           <button
             type="button"
-            onClick={goSection('hero')}
-            className="font-display text-2xl tracking-widest text-white/90 hover:text-acid transition-colors"
+            onClick={() => navigateTo('dfta')}
+            className={`font-mono text-[10px] sm:text-[10px] tracking-[0.12em] sm:tracking-[0.14em] uppercase
+                        min-h-9 px-2.5 sm:px-2.5 py-2 rounded-full transition-colors
+                        ${
+                          dftaActive
+                            ? 'bg-white/10 text-[color:var(--dfta-accent,#e05a1a)]'
+                            : 'text-white/45 hover:text-white'
+                        }`}
           >
-            VR
+            DFTA
           </button>
-          <div className="hidden md:flex gap-10">
-            {homeLinks.map((l) => (
-              <button
-                key={l.id}
-                type="button"
-                onClick={goSection(l.id)}
-                className="font-mono text-[10px] tracking-[0.2em] uppercase
-                            text-green-muted hover:text-acid transition-colors duration-200"
-              >
-                {l.label}
-              </button>
-            ))}
-          </div>
+          <button
+            type="button"
+            onClick={() => navigateTo('learn')}
+            className={`font-mono text-[10px] sm:text-[10px] tracking-[0.12em] sm:tracking-[0.14em] uppercase
+                        min-h-9 px-2.5 sm:px-2.5 py-2 rounded-full transition-colors
+                        ${
+                          learnActive
+                            ? 'bg-white/10 text-acid'
+                            : 'text-white/45 hover:text-white'
+                        }`}
+          >
+            Learn
+          </button>
+        </div>
+      </div>
+
+      {(page === 'home' || page === 'learn') && (
+        <nav className="flex items-center gap-0.5 sm:gap-1 overflow-x-auto overscroll-x-contain max-w-[48%] sm:max-w-none [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {homeLinks.map((l) => (
+            <button
+              key={l.id}
+              type="button"
+              onClick={goSection(l.id)}
+              className={`font-mono text-[10px] sm:text-[10px] tracking-[0.12em] sm:tracking-[0.14em] uppercase
+                          min-h-9 px-2.5 sm:px-3 py-2 rounded-full transition-colors duration-200 whitespace-nowrap shrink-0
+                          ${
+                            l.id === 'learn' && learnActive
+                              ? 'bg-white/10 text-acid'
+                              : 'text-white/50 hover:text-acid hover:bg-white/5'
+                          }`}
+            >
+              {l.label}
+            </button>
+          ))}
         </nav>
       )}
-    </header>
+      {dftaActive && <div className="w-px" aria-hidden />}
+    </div>
   )
 }

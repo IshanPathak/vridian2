@@ -14,6 +14,16 @@ export interface Gig {
   venue: string
   time: string
   past: boolean
+  ticketUrl?: string
+  notes?: string
+  posterUrl?: string
+}
+
+export interface BannerConfig {
+  enabled: boolean
+  /** When set, GigBanner shows this instead of (or alongside) auto-gigs. */
+  customText?: string
+  showGigs: boolean
 }
 
 export interface MixLink {
@@ -61,4 +71,5 @@ export interface SiteContent {
   vridianGigs: Gig[]
   dftaGigs: Gig[]
   socialLinks: SocialLink[]
+  banner?: BannerConfig
 }

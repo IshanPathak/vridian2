@@ -1,6 +1,10 @@
 import Hero from '../components/Hero'
-import Music from '../components/Music'
+import Bio from '../components/Bio'
+import PhotoStrip from '../components/PhotoStrip'
 import Gigs from '../components/Gigs'
+import Discography from '../components/Discography'
+import MixList from '../components/MixList'
+import LearnTeaser from '../components/LearnTeaser'
 import Social from '../components/Social'
 
 interface Props {
@@ -11,8 +15,12 @@ export default function HomePage({ isMobile }: Props) {
   return (
     <>
       <Hero isMobile={isMobile} />
-      <Music />
+      <Bio />
+      <PhotoStrip />
       <Gigs />
+      <Discography />
+      <MixList />
+      <LearnTeaser />
       <Social />
     </>
   )

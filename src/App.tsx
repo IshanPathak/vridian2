@@ -1,14 +1,20 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback, Suspense, lazy } from 'react'
 import gsap from 'gsap'
 import ScrollTrigger from 'gsap/ScrollTrigger'
 import { useLenis, refreshScroll } from './hooks/useLenis'
 import { getPageFromPath } from './lib/routing'
 import { ContentProvider } from './context/ContentContext'
+import { LearnProvider } from './context/LearnContext'
 import Loader from './components/Loader'
 import Nav from './components/Nav'
+import GigBanner from './components/GigBanner'
+import Atmosphere from './components/Atmosphere'
+import PointerSquare from './components/PointerSquare'
 import HomePage from './pages/HomePage'
-import DftaPage from './pages/DftaPage'
-import AdminPage from './pages/AdminPage'
+
+const DftaPage = lazy(() => import('./pages/DftaPage'))
+const AdminPage = lazy(() => import('./pages/AdminPage'))
+const LearnPage = lazy(() => import('./pages/LearnPage'))
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -34,6 +40,7 @@ function resetScrollTriggers() {
 }
 
 function AppContent() {
+  const [progress, setProgress] = useState(0)
   const [loaded, setLoaded] = useState(false)
   const [page, setPage] = useState(() => getPageFromPath(window.location.pathname))
   const isMobile = useIsMobile()
@@ -41,11 +48,30 @@ function AppContent() {
   useLenis()
 
   useEffect(() => {
-    const timer = setTimeout(() => {
+    setLoaded(false)
+    setProgress(0)
+
+    if (page !== 'dfta') {
+      setProgress(60)
+      const timer = setTimeout(() => {
+        setProgress(100)
+        refreshScroll()
+        setLoaded(true)
+      }, 600)
+      return () => clearTimeout(timer)
+    }
+  }, [page])
+
+  const onDftaProgress = useCallback((pct: number) => {
+    setProgress(pct)
+  }, [])
+
+  const onDftaReady = useCallback(() => {
+    setProgress(100)
+    window.setTimeout(() => {
       refreshScroll()
       setLoaded(true)
-    }, 600)
-    return () => clearTimeout(timer)
+    }, 200)
   }, [])
 
   useEffect(() => {
@@ -62,19 +88,46 @@ function AppContent() {
     return () => window.removeEventListener('popstate', sync)
   }, [page])
 
-  const isPublic = page === 'home' || page === 'dfta'
+  const isPublic = page === 'home' || page === 'dfta' || page === 'learn'
 
   return (
     <>
-      <Loader progress={loaded ? 100 : 60} visible={!loaded} />
-      {isPublic && <Nav />}
-      <main
-        key={page}
-        className={page === 'admin' ? 'min-h-screen' : ''}
-      >
+      <Loader
+        progress={loaded ? 100 : progress}
+        visible={!loaded}
+        variant={page === 'dfta' ? 'dfta' : 'home'}
+      />
+      {isPublic && (
+        <header className="fixed top-0 left-0 right-0 z-[1000] pointer-events-none">
+          <div className="pointer-events-auto">
+            <GigBanner />
+          </div>
+          <Nav />
+        </header>
+      )}
+      {isPublic && <Atmosphere />}
+      {isPublic && <PointerSquare />}
+      <main key={page} className={page === 'admin' ? 'min-h-screen' : ''}>
         {page === 'home' && <HomePage isMobile={isMobile} />}
-        {page === 'dfta' && <DftaPage isMobile={isMobile} />}
-        {page === 'admin' && <AdminPage />}
+        {page === 'dfta' && (
+          <Suspense fallback={null}>
+            <DftaPage
+              isMobile={isMobile}
+              onLoadProgress={onDftaProgress}
+              onReady={onDftaReady}
+            />
+          </Suspense>
+        )}
+        {page === 'learn' && (
+          <Suspense fallback={null}>
+            <LearnPage />
+          </Suspense>
+        )}
+        {page === 'admin' && (
+          <Suspense fallback={null}>
+            <AdminPage />
+          </Suspense>
+        )}
       </main>
     </>
   )
@@ -83,7 +136,9 @@ function AppContent() {
 export default function App() {
   return (
     <ContentProvider>
-      <AppContent />
+      <LearnProvider>
+        <AppContent />
+      </LearnProvider>
     </ContentProvider>
   )
 }
