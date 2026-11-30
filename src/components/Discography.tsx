@@ -268,7 +268,7 @@ export default function Discography() {
       <div className="px-[6vw] pt-[14vh] pb-12 flex items-end justify-between gap-6 flex-wrap">
         <div>
           <p className="font-mono text-[10px] tracking-[0.25em] uppercase text-acid/70 mb-5">
-            04 ———— Records
+            02 ———— Records
           </p>
           <h2
             className="font-display text-white/95 leading-[0.9] tracking-tight"

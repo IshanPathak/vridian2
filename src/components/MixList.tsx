@@ -28,7 +28,7 @@ export default function MixList() {
       <div className="flex items-end justify-between gap-6 flex-wrap mb-12">
         <div>
           <p className="font-mono text-[10px] tracking-[0.25em] uppercase text-acid/70 mb-5">
-            05 ———— Sets
+            03 ———— Sets
           </p>
           <h2
             className="font-display text-white/95 leading-[0.9] tracking-tight"

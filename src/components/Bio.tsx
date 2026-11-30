@@ -22,7 +22,7 @@ export default function Bio() {
     <section className="relative bg-void pt-[12vh] pb-[10vh] overflow-x-clip max-w-[100vw]">
       <div className="px-4 sm:px-[6vw] max-w-6xl mx-auto w-full">
         <p className="font-mono text-[10px] tracking-[0.22em] sm:tracking-[0.25em] uppercase text-acid/70 mb-6 sm:mb-8">
-          01 ———— Who
+          05 ———— Who
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 lg:gap-14 items-start">
@@ -43,7 +43,7 @@ export default function Bio() {
                 Bio · draft needed
               </p>
               <p className="font-body text-white/45 text-[15px] sm:text-base leading-relaxed">
-                Please help me craft this — music identity for VRIDIAN goes here.
+                Please help me write this!!
               </p>
             </div>
           </div>

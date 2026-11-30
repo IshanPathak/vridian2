@@ -10,7 +10,7 @@ export default function LearnTeaser() {
       <div className="mx-auto max-w-5xl flex flex-col md:flex-row md:items-end md:justify-between gap-10">
         <div className="max-w-xl">
           <span className="block font-mono text-[10px] tracking-[0.25em] uppercase text-acid/70 mb-5">
-            07 ———— Classroom
+            06 ———— Classroom
           </span>
           <h2
             className="font-display text-white/95 leading-[0.92] tracking-tight mb-5"

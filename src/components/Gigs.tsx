@@ -98,6 +98,86 @@ function GigRow({
   )
 }
 
+/** The one thing a visitor wants first: when and where is the next show. */
+function NextUp({ gig, booking }: { gig?: Gig; booking: string }) {
+  const tickets = gig ? safeUrl(gig.ticketUrl) : undefined
+
+  if (!gig) {
+    return (
+      <div className="w-full border border-dashed border-white/15 px-5 sm:px-8 py-8 sm:py-10 mb-10 sm:mb-12">
+        <p className="font-mono text-[10px] tracking-[0.25em] uppercase text-acid/70 mb-4">
+          Next up
+        </p>
+        <p
+          className="font-display text-white/85 leading-[0.95]"
+          style={{ fontSize: 'clamp(26px, 3.6vw, 46px)' }}
+        >
+          Next date to be announced
+        </p>
+        {booking && (
+          <a
+            href={`mailto:${booking}`}
+            data-cursor-label="Write"
+            className="inline-block mt-5 font-mono text-[10px] tracking-[0.2em] uppercase
+                       text-white/60 hover:text-acid border-b border-white/25 hover:border-acid
+                       pb-1 transition-colors break-all"
+          >
+            Bookings — {booking} ↗
+          </a>
+        )}
+      </div>
+    )
+  }
+
+  return (
+    <motion.div
+      initial={{ y: 20, opacity: 0 }}
+      whileInView={{ y: 0, opacity: 1 }}
+      viewport={{ once: true, amount: 0.3 }}
+      transition={{ duration: 0.7 }}
+      className="w-full border border-acid/35 px-5 sm:px-8 py-7 sm:py-9 mb-10 sm:mb-12
+                 grid grid-cols-1 sm:grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-5 sm:gap-8 text-left"
+    >
+      <div>
+        <p className="font-mono text-[10px] tracking-[0.25em] uppercase text-acid/70 mb-2">
+          Next up
+        </p>
+        <p
+          className="font-display text-acid leading-none tabular-nums whitespace-nowrap"
+          style={{ fontSize: 'clamp(30px, 3.8vw, 52px)' }}
+        >
+          {formatGigDate(gig.date)}
+        </p>
+      </div>
+      <div className="min-w-0">
+        <p
+          className="font-display text-white/95 leading-[0.95]"
+          style={{ fontSize: 'clamp(24px, 3vw, 40px)' }}
+        >
+          {gig.artists}
+        </p>
+        <p className="font-mono text-[11px] tracking-[0.06em] text-white/50 mt-2">
+          {gig.venue}
+          {gig.time ? ` — ${gig.time}` : ''}
+        </p>
+      </div>
+      {tickets && (
+        <a
+          href={tickets}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-cursor-label="Open"
+          className="justify-self-start sm:justify-self-end font-mono text-[11px] tracking-[0.2em] uppercase
+                     px-6 py-3 border border-acid text-acid hover:bg-acid hover:text-void
+                     transition-colors duration-300 whitespace-nowrap"
+        >
+          Tickets →
+        </a>
+      )}
+    </motion.div>
+  )
+}
+
 export default function Gigs() {
   const { content } = useContent()
   const [hover, setHover] = useState<{ poster: DftaPoster; x: number; y: number } | null>(null)
@@ -132,8 +212,8 @@ export default function Gigs() {
       />
 
       <div className="relative z-10 mx-auto w-full max-w-3xl flex flex-col items-center text-center min-w-0">
-        <span className="block font-mono text-[10px] tracking-[0.22em] sm:tracking-[0.25em] uppercase text-green-muted mb-4 sm:mb-5">
-          Live
+        <span className="block font-mono text-[10px] tracking-[0.22em] sm:tracking-[0.25em] uppercase text-acid/70 mb-4 sm:mb-5">
+          01 ———— Dates
         </span>
         <h2
           className="font-display text-white/90 leading-[0.9] mb-10 sm:mb-12"
@@ -142,6 +222,8 @@ export default function Gigs() {
           Gigs
         </h2>
 
+        <NextUp gig={upcoming[0]} booking={content.artist.booking} />
+
         <div className="w-full min-w-0 border-t border-green-dark">
           {upcoming.length === 0 && past.length === 0 ? (
             <p className="font-mono text-[11px] tracking-widest uppercase text-green-muted py-8 border-b border-green-dark">
@@ -149,7 +231,8 @@ export default function Gigs() {
             </p>
           ) : (
             <>
-              {upcoming.map((ev, i) => (
+              {/* The first date is shown above, in the Next up block. */}
+              {upcoming.slice(1).map((ev, i) => (
                 <GigRow
                   key={ev.date + ev.venue}
                   ev={ev}

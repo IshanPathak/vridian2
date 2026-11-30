@@ -77,7 +77,7 @@ export default function PhotoStrip() {
         <div className="sticky top-0 h-[100svh] overflow-hidden flex flex-col justify-center">
           <div className="px-[6vw] flex items-baseline justify-between mb-8">
             <p className="font-mono text-[10px] tracking-[0.25em] uppercase text-acid/70">
-              02 ———— Live
+              04 ———— On stage
             </p>
             <p className="font-mono text-[10px] tracking-[0.25em] uppercase text-white/25 tabular-nums">
               {String(Math.min(SHOTS.length, Math.floor(p * SHOTS.length) + 1)).padStart(2, '0')} /{' '}
