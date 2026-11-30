@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { useScrollProgress } from '../hooks/useScrollProgress'
+import Tilt from './Tilt'
 
 /**
  * Drop files at these paths and they appear. Until then each tile renders as a
@@ -19,46 +20,47 @@ function Shot({ src, caption, index }: { src: string; caption: string; index: nu
   const [failed, setFailed] = useState(false)
 
   return (
-    <figure
-      className="relative shrink-0 w-[68vw] sm:w-[46vw] lg:w-[32vw] max-w-[560px] aspect-[4/3]
-                 border border-white/12 overflow-hidden bg-swamp/40"
-      data-cursor-label="Live"
-    >
-      {failed ? (
-        <div
-          className="absolute inset-0 flex flex-col items-center justify-center gap-2"
-          style={{
-            background:
-              'repeating-linear-gradient(135deg, rgba(255,255,255,0.03) 0 10px, transparent 10px 20px)',
-          }}
-        >
-          <span className="font-mono text-[10px] tracking-[0.25em] uppercase text-white/35">
-            Photo {String(index + 1).padStart(2, '0')}
-          </span>
-          <span className="font-mono text-[9px] tracking-[0.2em] uppercase text-white/20">
-            Awaiting asset
-          </span>
-        </div>
-      ) : (
-        <img
-          src={src}
-          alt={caption}
-          onError={() => setFailed(true)}
-          loading="lazy"
-          decoding="async"
-          className="absolute inset-0 w-full h-full object-cover"
-        />
-      )}
-
-      <figcaption
-        className="absolute inset-x-0 bottom-0 px-4 py-3 font-mono text-[9px] tracking-[0.2em]
-                   uppercase text-white/70"
-        style={{ background: 'linear-gradient(to top, rgba(5,8,5,0.9), transparent)' }}
+    <Tilt max={6} className="shrink-0 w-[68vw] sm:w-[46vw] lg:w-[32vw] max-w-[560px] aspect-[4/3]">
+      <figure
+        className="relative w-full h-full border border-white/12 overflow-hidden bg-swamp/40"
+        data-cursor-label="Live"
       >
-        <span className="text-acid/80 mr-3">{String(index + 1).padStart(2, '0')}</span>
-        {caption}
-      </figcaption>
-    </figure>
+        {failed ? (
+          <div
+            className="absolute inset-0 flex flex-col items-center justify-center gap-2"
+            style={{
+              background:
+                'repeating-linear-gradient(135deg, rgba(255,255,255,0.03) 0 10px, transparent 10px 20px)',
+            }}
+          >
+            <span className="font-mono text-[10px] tracking-[0.25em] uppercase text-white/35">
+              Photo {String(index + 1).padStart(2, '0')}
+            </span>
+            <span className="font-mono text-[9px] tracking-[0.2em] uppercase text-white/20">
+              Awaiting asset
+            </span>
+          </div>
+        ) : (
+          <img
+            src={src}
+            alt={caption}
+            onError={() => setFailed(true)}
+            loading="lazy"
+            decoding="async"
+            className="vr-tilt-img absolute inset-0 w-full h-full object-cover"
+          />
+        )}
+
+        <figcaption
+          className="absolute inset-x-0 bottom-0 px-4 py-3 font-mono text-[9px] tracking-[0.2em]
+                     uppercase text-white/70"
+          style={{ background: 'linear-gradient(to top, rgba(5,8,5,0.9), transparent)' }}
+        >
+          <span className="text-acid/80 mr-3">{String(index + 1).padStart(2, '0')}</span>
+          {caption}
+        </figcaption>
+      </figure>
+    </Tilt>
   )
 }
 

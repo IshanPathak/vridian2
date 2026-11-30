@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import SplitText from './SplitText'
 import { useScrollProgress } from '../hooks/useScrollProgress'
+import Tilt from './Tilt'
 
 const HISTORY = [
   { year: '2017', note: 'VRIDIAN begins — New Delhi / Vancouver after-hours' },
@@ -48,19 +49,22 @@ export default function Bio() {
           </div>
 
           <div className="md:col-span-5 w-full min-w-0 order-1 md:order-2">
-            <figure className="relative w-full overflow-hidden">
-              <div
-                className="relative w-full overflow-hidden border border-white/10 bg-void"
+            <figure className="relative w-full">
+              <Tilt
+                max={6}
+                className="w-full"
                 style={{ aspectRatio: '3 / 4', maxHeight: 'min(72vh, 580px)' }}
               >
-                <img
-                  src="/assets/images/artist.png"
-                  alt="VRIDIAN"
-                  className="absolute inset-0 w-full h-full object-cover object-center"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
+                <div className="relative w-full h-full overflow-hidden border border-white/10 bg-void">
+                  <img
+                    src="/assets/images/artist.png"
+                    alt="VRIDIAN"
+                    className="vr-tilt-img absolute inset-0 w-full h-full object-cover object-center"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </Tilt>
               <figcaption className="mt-3 font-mono text-[10px] tracking-[0.22em] uppercase text-white/35">
                 VRIDIAN
               </figcaption>

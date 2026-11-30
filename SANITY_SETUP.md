@@ -94,7 +94,7 @@ Images are uploaded once and Sanity generates every size the site needs. The man
 - Reads go through `apicdn.sanity.io`, which is cached at the edge. A publish can take
   up to a minute to appear; a hard refresh shows it immediately.
 - The browser `/admin` page still works as a local draft editor (email/password from
-  `.env.example`). That gate is **client-side only** — credentials ship in the JS
+  your `.env`; see `.env.example` for the names). That gate is **client-side only** — credentials ship in the JS
   bundle. Prefer Studio login for production; see `ADMIN.md`.
 - Once Sanity is the source of truth, treat `/admin` as optional; delete it later if
   you no longer need the JSON export path.

@@ -11,6 +11,7 @@ import { gigDateToEventLabel } from '../lib/gigDates'
 import { safeUrl } from '../lib/safeUrl'
 import DftaAbstractLines from './DftaAbstractLines'
 import DftaLightbox, { type LightboxItem } from './DftaLightbox'
+import Tilt from './Tilt'
 
 function archiveLayout(cw: number) {
   // Keep active card clearly centered with side peek on phones
@@ -556,95 +557,96 @@ function UpcomingGrid({
               key={group.key}
               className={n === 1 ? 'w-full max-w-sm mx-auto' : 'w-full min-w-0'}
             >
-              <div
-                className="relative w-full overflow-hidden border text-left
-                           transition-colors duration-300"
-                style={{
-                  aspectRatio: '3 / 4',
-                  borderColor: 'color-mix(in srgb, var(--dfta-bone) 12%, transparent)',
-                }}
-              >
-                {poster ? (
-                  <button
-                    type="button"
-                    onClick={() => onOpenGallery(group.posters)}
-                    className="group absolute inset-0 w-full h-full text-left outline-none
-                               focus-visible:ring-2 focus-visible:ring-[color:var(--dfta-accent)]
-                               hover:border-[color:var(--dfta-accent)]"
-                    aria-label={`Open posters for ${group.label}`}
-                  >
-                    <img
-                      src={poster.src}
-                      alt=""
-                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                      loading="lazy"
-                      decoding="async"
+              <Tilt className="w-full" style={{ aspectRatio: '3 / 4' }}>
+                <div
+                  className="relative w-full h-full overflow-hidden border text-left
+                             transition-colors duration-300"
+                  style={{
+                    borderColor: 'color-mix(in srgb, var(--dfta-bone) 12%, transparent)',
+                  }}
+                >
+                  {poster ? (
+                    <button
+                      type="button"
+                      onClick={() => onOpenGallery(group.posters)}
+                      className="group absolute inset-0 w-full h-full text-left outline-none
+                                 focus-visible:ring-2 focus-visible:ring-[color:var(--dfta-accent)]
+                                 hover:border-[color:var(--dfta-accent)]"
+                      aria-label={`Open posters for ${group.label}`}
+                    >
+                      <img
+                        src={poster.src}
+                        alt=""
+                        className="vr-tilt-img absolute inset-0 w-full h-full object-cover"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </button>
+                  ) : (
+                    <div
+                      className="absolute inset-0"
+                      style={{
+                        background:
+                          'linear-gradient(145deg, color-mix(in srgb, var(--dfta-accent) 18%, transparent), var(--dfta-bg))',
+                      }}
                     />
-                  </button>
-                ) : (
+                  )}
                   <div
-                    className="absolute inset-0"
+                    className="absolute inset-0 pointer-events-none"
                     style={{
                       background:
-                        'linear-gradient(145deg, color-mix(in srgb, var(--dfta-accent) 18%, transparent), var(--dfta-bg))',
+                        'linear-gradient(to top, color-mix(in srgb, var(--dfta-bg) 92%, transparent) 0%, transparent 45%)',
                     }}
                   />
-                )}
-                <div
-                  className="absolute inset-0 pointer-events-none"
-                  style={{
-                    background:
-                      'linear-gradient(to top, color-mix(in srgb, var(--dfta-bg) 92%, transparent) 0%, transparent 45%)',
-                  }}
-                />
-                <div className="absolute bottom-0 left-0 right-0 z-10 p-3.5 sm:p-5 pointer-events-none">
-                  <span
-                    className="inline-block font-mono text-[10px] tracking-[0.16em] uppercase px-2 py-1 border mb-2"
-                    style={{
-                      color: 'var(--dfta-accent)',
-                      borderColor: 'color-mix(in srgb, var(--dfta-accent) 55%, transparent)',
-                    }}
-                  >
-                    Upcoming
-                  </span>
-                  <span
-                    className="block font-mono text-[10px] tracking-[0.16em] sm:tracking-[0.2em] uppercase mb-1.5"
-                    style={{ color: 'var(--dfta-accent)' }}
-                  >
-                    {group.label}
-                  </span>
-                  <h3
-                    className="font-display leading-[0.95] mb-2 line-clamp-2"
-                    style={{ fontSize: 'clamp(18px, 2.6vw, 32px)', color: 'var(--dfta-bone)' }}
-                  >
-                    {group.title}
-                  </h3>
-                  <p
-                    className="font-mono text-[10px] tracking-[0.12em] sm:tracking-[0.14em] uppercase line-clamp-1"
-                    style={{ color: 'color-mix(in srgb, var(--dfta-bone) 45%, transparent)' }}
-                  >
-                    {group.venue}
-                    {group.time ? ` · ${group.time}` : ''}
-                  </p>
-                  {tickets && (
-                    <a
-                      href={tickets}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      className="pointer-events-auto inline-block mt-3 font-mono text-[10px] tracking-[0.18em] uppercase
-                                 px-3 py-1.5 border transition-colors"
+                  <div className="vr-tilt-float absolute bottom-0 left-0 right-0 z-10 p-3.5 sm:p-5 pointer-events-none">
+                    <span
+                      className="inline-block font-mono text-[10px] tracking-[0.16em] uppercase px-2 py-1 border mb-2"
                       style={{
-                        color: 'var(--dfta-bg)',
-                        background: 'var(--dfta-accent)',
-                        borderColor: 'var(--dfta-accent)',
+                        color: 'var(--dfta-accent)',
+                        borderColor: 'color-mix(in srgb, var(--dfta-accent) 55%, transparent)',
                       }}
                     >
-                      Tickets →
-                    </a>
-                  )}
+                      Upcoming
+                    </span>
+                    <span
+                      className="block font-mono text-[10px] tracking-[0.16em] sm:tracking-[0.2em] uppercase mb-1.5"
+                      style={{ color: 'var(--dfta-accent)' }}
+                    >
+                      {group.label}
+                    </span>
+                    <h3
+                      className="font-display leading-[0.95] mb-2 line-clamp-2"
+                      style={{ fontSize: 'clamp(18px, 2.6vw, 32px)', color: 'var(--dfta-bone)' }}
+                    >
+                      {group.title}
+                    </h3>
+                    <p
+                      className="font-mono text-[10px] tracking-[0.12em] sm:tracking-[0.14em] uppercase line-clamp-1"
+                      style={{ color: 'color-mix(in srgb, var(--dfta-bone) 45%, transparent)' }}
+                    >
+                      {group.venue}
+                      {group.time ? ` · ${group.time}` : ''}
+                    </p>
+                    {tickets && (
+                      <a
+                        href={tickets}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="pointer-events-auto inline-block mt-3 font-mono text-[10px] tracking-[0.18em] uppercase
+                                   px-3 py-1.5 border transition-colors"
+                        style={{
+                          color: 'var(--dfta-bg)',
+                          background: 'var(--dfta-accent)',
+                          borderColor: 'var(--dfta-accent)',
+                        }}
+                      >
+                        Tickets →
+                      </a>
+                    )}
+                  </div>
                 </div>
-              </div>
+              </Tilt>
             </article>
           )
         })}

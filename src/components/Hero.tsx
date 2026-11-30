@@ -2,6 +2,7 @@ import { useRef, useEffect } from 'react'
 import gsap from 'gsap'
 import ScrollTrigger from 'gsap/ScrollTrigger'
 import { useScrollHero, heroScrollEnd } from '../hooks/useScrollHero'
+import AsciiField from './AsciiField'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -67,11 +68,14 @@ export default function Hero({ isMobile }: Props) {
           className="absolute inset-0 pointer-events-none"
           style={{
             background: `
-              radial-gradient(ellipse at 50% 58%, rgba(5,8,5,0.10) 0%, rgba(5,8,5,0.78) 78%),
-              linear-gradient(to top, rgba(5,8,5,0.92) 0%, transparent 45%)
+              radial-gradient(ellipse at 50% 58%, rgba(5,8,5,0.05) 0%, rgba(5,8,5,0.55) 82%),
+              linear-gradient(to top, rgba(5,8,5,0.9) 0%, transparent 38%)
             `,
           }}
         />
+
+        {/* Live layer: a large ASCII synth that plays itself */}
+        <AsciiField className="absolute inset-0 pointer-events-none" />
 
         <div
           ref={contentRef}

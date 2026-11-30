@@ -59,10 +59,11 @@ export default function MixList() {
         className="grid gap-5"
         style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(min(260px, 100%), 1fr))' }}
       >
-        {mixes.map((mix) => (
+        {mixes.map((mix, i) => (
           <div key={`${mix.title}-${mix.href}`} data-cursor-label={canEmbed(mix.href) ? 'Play' : 'Open'}>
             <MixCard
               mix={mix}
+              index={i}
               active={activeMix?.href === mix.href}
               onSelect={() => open(mix)}
             />

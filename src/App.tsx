@@ -1,8 +1,9 @@
-import { useState, useEffect, useCallback, Suspense, lazy } from 'react'
+import { Component, useState, useEffect, useCallback, Suspense, lazy, type ReactNode } from 'react'
 import gsap from 'gsap'
 import ScrollTrigger from 'gsap/ScrollTrigger'
 import { useLenis, refreshScroll } from './hooks/useLenis'
 import { getPageFromPath } from './lib/routing'
+import { scrollToSection } from './lib/scrollTo'
 import { ContentProvider } from './context/ContentContext'
 import { LearnProvider } from './context/LearnContext'
 import Loader from './components/Loader'
@@ -35,6 +36,38 @@ function useIsMobile() {
   return isMobile
 }
 
+/**
+ * A lazy page can fail to load: the network drops, or the tab is older than
+ * the last deploy and asks for a file that no longer exists. Without this the
+ * whole site goes blank. Show a way back instead.
+ */
+class PageBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false }
+
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+
+  render() {
+    if (!this.state.failed) return this.props.children
+    return (
+      <div className="min-h-screen bg-void flex flex-col items-center justify-center gap-6 px-[8vw] text-center">
+        <p className="font-mono text-[11px] tracking-[0.2em] uppercase text-white/60">
+          This page did not load.
+        </p>
+        <button
+          type="button"
+          onClick={() => window.location.reload()}
+          className="font-mono text-[11px] tracking-[0.2em] uppercase px-6 py-3 border border-acid
+                     text-acid hover:bg-acid hover:text-void transition-colors duration-300"
+        >
+          Reload
+        </button>
+      </div>
+    )
+  }
+}
+
 function resetScrollTriggers() {
   ScrollTrigger.getAll().forEach((st) => st.kill())
 }
@@ -61,6 +94,16 @@ function AppContent() {
       return () => clearTimeout(timer)
     }
   }, [page])
+
+  // Deep link: opening /#mixes directly should land on that section. The
+  // browser tries before React has drawn anything, so do it after the load.
+  useEffect(() => {
+    if (!loaded || page !== 'home') return
+    const id = window.location.hash.slice(1)
+    if (!id || window.scrollY > 4) return
+    const timer = window.setTimeout(() => scrollToSection(id), 120)
+    return () => window.clearTimeout(timer)
+  }, [loaded, page])
 
   const onDftaProgress = useCallback((pct: number) => {
     setProgress(pct)
@@ -108,26 +151,28 @@ function AppContent() {
       {isPublic && <Atmosphere />}
       {isPublic && <PointerSquare />}
       <main key={page} className={page === 'admin' ? 'min-h-screen' : ''}>
-        {page === 'home' && <HomePage isMobile={isMobile} />}
-        {page === 'dfta' && (
-          <Suspense fallback={null}>
-            <DftaPage
-              isMobile={isMobile}
-              onLoadProgress={onDftaProgress}
-              onReady={onDftaReady}
-            />
-          </Suspense>
-        )}
-        {page === 'learn' && (
-          <Suspense fallback={null}>
-            <LearnPage />
-          </Suspense>
-        )}
-        {page === 'admin' && (
-          <Suspense fallback={null}>
-            <AdminPage />
-          </Suspense>
-        )}
+        <PageBoundary>
+          {page === 'home' && <HomePage isMobile={isMobile} />}
+          {page === 'dfta' && (
+            <Suspense fallback={null}>
+              <DftaPage
+                isMobile={isMobile}
+                onLoadProgress={onDftaProgress}
+                onReady={onDftaReady}
+              />
+            </Suspense>
+          )}
+          {page === 'learn' && (
+            <Suspense fallback={null}>
+              <LearnPage />
+            </Suspense>
+          )}
+          {page === 'admin' && (
+            <Suspense fallback={null}>
+              <AdminPage />
+            </Suspense>
+          )}
+        </PageBoundary>
       </main>
     </>
   )

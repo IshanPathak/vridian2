@@ -34,8 +34,11 @@ export default function Nav() {
       return
     }
     if (page !== 'home') {
+      // Leave the target in the address. App scrolls to it after the home
+      // page has loaded and its layout has settled; a fixed short delay
+      // here measured too early and landed short of the section.
       navigateTo('home')
-      window.setTimeout(() => scrollToSection(id), 80)
+      history.replaceState(null, '', `/#${id}`)
       return
     }
     scrollToSection(id)
@@ -54,7 +57,7 @@ export default function Nav() {
                       : 'bg-void/40 backdrop-blur-sm border-b border-transparent'
                   }`}
     >
-      <div className="flex items-center gap-2 sm:gap-3 min-w-0 shrink">
+      <div className="flex items-center gap-2 sm:gap-3 shrink-0">
         <div className="relative group/vrc shrink-0">
           <button
             type="button"
@@ -126,8 +129,10 @@ export default function Nav() {
         </div>
       </div>
 
+      {/* The section links take the room that is left and scroll sideways
+          inside it, so on a narrow phone they never run under the page buttons. */}
       {(page === 'home' || page === 'learn') && (
-        <nav className="flex items-center gap-0.5 sm:gap-1 overflow-x-auto overscroll-x-contain max-w-[48%] sm:max-w-none [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <nav className="flex items-center gap-0.5 sm:gap-1 min-w-0 shrink overflow-x-auto overscroll-x-contain [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {homeLinks.map((l) => (
             <button
               key={l.id}

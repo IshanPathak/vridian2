@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Archivo:wght@400;600&family=DM+Mono&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -7,6 +5,8 @@
 :root {
   --acid: #7fff00;
   --void: #050805;
+  /* Height of the fixed header. Anchored sections stop below it. */
+  --chrome: 72px;
 }
 
 * {
@@ -35,16 +35,15 @@ body {
 }
 
 #hero,
-#music,
 #discography,
 #mixes,
 #gigs,
+#learn,
 #social,
 #dfta-gigs,
 #dfta-chapters,
-#dfta-posters,
 #dfta-reel {
-  scroll-margin-top: 72px;
+  scroll-margin-top: var(--chrome);
 }
 
 body::before {
@@ -75,25 +74,10 @@ body::before {
   background: #1e3d1e;
 }
 
-body.cursor-hover .cursor-ring {
-  width: 3.5rem;
-  height: 3.5rem;
-  opacity: 0.6;
-}
-
 @media (max-width: 767px) {
   /* GigBanner (~28px) + Nav (~44px) fixed chrome */
-  #hero,
-  #music,
-  #discography,
-  #mixes,
-  #gigs,
-  #social,
-  #dfta-gigs,
-  #dfta-chapters,
-  #dfta-posters,
-  #dfta-reel {
-    scroll-margin-top: 96px;
+  :root {
+    --chrome: 96px;
   }
 }
 
@@ -151,4 +135,102 @@ body.cursor-hover .cursor-ring {
 
 .vr-row-head {
   font-size: clamp(30px, 4.6vw, 76px);
+}
+
+/* ── hero ASCII synth (components/AsciiField.tsx) ──────────── */
+
+/* Fade the instrument out toward the edges so it sits in the dark. */
+.vr-synth {
+  -webkit-mask-image: radial-gradient(ellipse 78% 90% at 50% 50%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 78% 90% at 50% 50%, #000 62%, transparent 100%);
+}
+
+/* ── 3D cards (components/Tilt.tsx) ────────────────────────── */
+
+.vr-tilt {
+  perspective: 900px;
+}
+
+.vr-tilt__body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  transform:
+    rotateX(var(--rx, 0deg))
+    rotateY(var(--ry, 0deg))
+    translateZ(calc(var(--hover, 0) * var(--lift, 18px)));
+  box-shadow: 0 calc(var(--hover, 0) * 28px) calc(var(--hover, 0) * 56px)
+    rgba(0, 0, 0, calc(var(--hover, 0) * 0.6));
+  /* Slow settle when the pointer leaves. */
+  transition:
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Quick follow while the pointer is on the card. */
+.vr-tilt.is-hot .vr-tilt__body {
+  transition:
+    transform 0.14s ease-out,
+    box-shadow 0.3s ease-out;
+  will-change: transform;
+}
+
+/* Entrance: the card lies back, then stands up. */
+.vr-tilt--reveal:not(.is-in) .vr-tilt__body {
+  opacity: 0;
+  transform: rotateX(24deg) translate3d(0, 40px, 0) scale(0.96);
+}
+
+.vr-tilt--reveal .vr-tilt__body {
+  transform-origin: 50% 100%;
+}
+
+.vr-tilt--reveal.is-in:not(.is-live) .vr-tilt__body {
+  transition:
+    opacity 0.7s ease-out var(--tilt-delay, 0s),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--tilt-delay, 0s);
+}
+
+.vr-tilt--reveal.is-live .vr-tilt__body {
+  transform-origin: 50% 50%;
+}
+
+.vr-tilt__glare {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--gx, 50%) var(--gy, 50%),
+    rgba(255, 255, 255, 0.3) 0%,
+    rgba(255, 255, 255, 0.06) 32%,
+    transparent 58%
+  );
+  mix-blend-mode: soft-light;
+  opacity: var(--hover, 0);
+  transition: opacity 0.4s ease-out;
+}
+
+/* Depth layers. Oversized so the drift never shows an edge. */
+.vr-tilt-img {
+  transform: translate3d(calc(var(--px, 0) * -7px), calc(var(--py, 0) * -7px), 0)
+    scale(calc(1.04 + var(--hover, 0) * 0.03));
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vr-tilt-float {
+  transform: translate3d(calc(var(--px, 0) * 5px), calc(var(--py, 0) * 5px), 0);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vr-tilt__body,
+  .vr-tilt-img,
+  .vr-tilt-float {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }

@@ -1,6 +1,11 @@
 import { useState, useEffect, type ChangeEvent } from 'react'
 import { useContent } from '../context/ContentContext'
-import { checkAdminCredentials, isAdminSession, setAdminSession } from '../lib/adminAuth'
+import {
+  ADMIN_CONFIGURED,
+  checkAdminCredentials,
+  isAdminSession,
+  setAdminSession,
+} from '../lib/adminAuth'
 import { applyAutoArchive, gigStatusLabel } from '../lib/autoArchive'
 import { exportContentJson, saveToStorage } from '../lib/contentStore'
 import { navigateTo } from '../lib/routing'
@@ -114,6 +119,11 @@ export default function AdminPage() {
           <p className="font-mono text-[10px] uppercase tracking-widest text-green-muted mb-8">
             Artist dashboard — sign in
           </p>
+          {!ADMIN_CONFIGURED && (
+            <p className="font-mono text-[10px] leading-relaxed tracking-wide text-amber mb-6">
+              Login is not set up. Set VITE_ADMIN_EMAIL and VITE_ADMIN_PASSWORD, then rebuild.
+            </p>
+          )}
           <label className="block font-mono text-[9px] uppercase tracking-widest text-green-muted mb-2">
             Email
           </label>

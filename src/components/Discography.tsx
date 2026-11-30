@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useContent } from '../context/ContentContext'
 import { getReleaseUrl } from '../lib/musicLinks'
+import { scrollToY } from '../lib/scrollTo'
 import type { Release } from '../types/content'
+import Tilt from './Tilt'
 
 const NAV = 62
 
@@ -31,7 +33,7 @@ function Artwork({ release }: { release: Release }) {
       onError={() => setFailed(true)}
       loading="lazy"
       decoding="async"
-      className="absolute inset-0 w-full h-full object-cover"
+      className="vr-tilt-img absolute inset-0 w-full h-full object-cover"
     />
   )
 }
@@ -106,17 +108,18 @@ function Row({ release, index, fade, register }: RowProps) {
           </a>
         </div>
 
-        <a
-          href={link}
-          target="_blank"
-          rel="noreferrer"
-          data-cursor-label="Open"
-          className="relative block w-full max-w-[340px] mx-auto lg:max-w-none aspect-square
-                     overflow-hidden border border-white/12
-                     transition-colors duration-300 hover:border-acid/50"
-        >
-          <Artwork release={release} />
-        </a>
+        <Tilt className="w-full max-w-[340px] mx-auto lg:max-w-none aspect-square">
+          <a
+            href={link}
+            target="_blank"
+            rel="noreferrer"
+            data-cursor-label="Open"
+            className="relative block w-full h-full overflow-hidden border border-white/12
+                       transition-colors duration-300 hover:border-acid/50"
+          >
+            <Artwork release={release} />
+          </a>
+        </Tilt>
       </div>
     </article>
   )
@@ -248,10 +251,14 @@ export default function Discography() {
   const jumpToYear = useCallback(
     (year: string) => {
       const i = releases.findIndex((r) => r.year === year)
-      const el = i >= 0 ? rowEls.current[i] : null
-      if (!el) return
-      const y = el.getBoundingClientRect().top + window.scrollY - NAV - 8
-      window.scrollTo({ top: y, behavior: 'smooth' })
+      const list = i >= 0 ? rowEls.current[i]?.parentElement : null
+      if (!list) return
+      // Rows are sticky. A row that is already stuck reports the stuck
+      // position, not its place in the list, so a jump back to an earlier
+      // year would not move. Add up the rows above it instead.
+      let y = list.getBoundingClientRect().top + window.scrollY - NAV
+      for (let k = 0; k < i; k++) y += rowEls.current[k]?.offsetHeight ?? 0
+      scrollToY(y)
     },
     [releases],
   )

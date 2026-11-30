@@ -15,9 +15,12 @@ The local `/admin` page is a fallback editor that saves to **this browser’s** 
 ## Log in (`/admin`)
 
 1. Open `/admin` on the site.
-2. Email: `ishan1298@gmail.com` (add more via `VITE_ADMIN_EMAILS` in `.env`)
-3. Password: `Vridian music`  
-   (override via `VITE_ADMIN_EMAIL` / `VITE_ADMIN_PASSWORD` in `.env` — copy from `.env.example`)
+2. Sign in with the email and password that Ishan gave you. They are not written in this repo.
+
+**Setup (developer):** the login reads `VITE_ADMIN_EMAIL` and `VITE_ADMIN_PASSWORD`.
+Set them in `.env` for local work (copy `.env.example`) and in the host's environment
+settings for the live site. Add more emails with `VITE_ADMIN_EMAILS`. With either
+value missing, the login stays shut and the form says so.
 
 ---
 
