@@ -54,7 +54,7 @@ export default function Loader({ progress, visible, variant = 'home' }: Props) {
                      bg-void transition-opacity duration-700
                      ${visible ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
     >
-      <h1 className="font-display text-8xl tracking-widest text-white/90">VRIDIAN</h1>
+      <h1 className="font-display text-7xl sm:text-8xl text-white">VRIDIAN</h1>
       <div className="w-48 h-px bg-green-dark overflow-hidden">
         <div
           className="h-full transition-[width] duration-300 ease-out"

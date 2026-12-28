@@ -12,18 +12,18 @@ interface Props {
 }
 
 /**
- * Order of an artist page: where to see him next, then the music, then the
- * proof (live photos), then the story, then how to reach him.
+ * Order of an artist page: who he is, where to see him next, the music, the
+ * proof (live photos), then how to reach him.
  */
 export default function HomePage({ isMobile }: Props) {
   return (
     <>
       <Hero isMobile={isMobile} />
+      <Bio />
       <Gigs />
       <Discography />
       <MixList />
       <PhotoStrip />
-      <Bio />
       <LearnTeaser />
       <Social />
     </>

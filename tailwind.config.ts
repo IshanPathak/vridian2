@@ -5,13 +5,13 @@ export default {
   theme: {
     extend: {
       colors: {
-        void: '#050805',
-        deep: '#080f08',
+        void: '#000000',
+        deep: '#040604',
         swamp: '#0d1f0d',
         moss: '#1a3a1a',
-        'green-dark': '#1e3d1e',
+        'green-dark': '#274a27',
         'green-mid': '#2d5a27',
-        'green-muted': '#4a7c4a',
+        'green-muted': '#7fa87f',
         acid: '#7fff00',
         'acid-dim': '#4db300',
         amber: '#c8a84b',
@@ -21,7 +21,7 @@ export default {
         'dfta-ink': '#07090a',
       },
       fontFamily: {
-        display: ['Bebas Neue', 'sans-serif'],
+        display: ['Bricolage Grotesque Variable', 'Archivo', 'sans-serif'],
         body: ['Archivo', 'sans-serif'],
         mono: ['DM Mono', 'monospace'],
       },

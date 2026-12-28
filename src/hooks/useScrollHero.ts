@@ -18,63 +18,19 @@ function drawFrame(
   h: number,
   progress: number,
 ) {
-  ctx.clearRect(0, 0, w, h)
-
-  const bg = ctx.createLinearGradient(0, 0, w, h)
-  bg.addColorStop(0, '#050805')
-  bg.addColorStop(0.5 + progress * 0.15, '#0a120a')
-  bg.addColorStop(1, '#080f08')
-  ctx.fillStyle = bg
+  // True black with one soft green light behind the title. The light drifts
+  // and grows a little as the page scrolls.
+  ctx.fillStyle = '#000'
   ctx.fillRect(0, 0, w, h)
 
-  const cx = w * (0.55 + progress * 0.08)
-  const cy = h * (0.42 - progress * 0.06)
-  const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, w * 0.45)
-  glow.addColorStop(0, `rgba(74,124,74,${0.12 + progress * 0.06})`)
-  glow.addColorStop(0.4, `rgba(30,61,30,${0.06 + progress * 0.03})`)
-  glow.addColorStop(1, 'rgba(5,8,5,0)')
+  const cx = w * (0.5 + progress * 0.04)
+  const cy = h * (0.5 - progress * 0.05)
+  const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(w, h) * 0.6)
+  glow.addColorStop(0, `rgba(60,150,40,${0.3 + progress * 0.08})`)
+  glow.addColorStop(0.35, `rgba(28,80,24,${0.16 + progress * 0.04})`)
+  glow.addColorStop(1, 'rgba(0,0,0,0)')
   ctx.fillStyle = glow
   ctx.fillRect(0, 0, w, h)
-
-  const lineCount = 12
-  ctx.lineWidth = 1
-  for (let i = 0; i < lineCount; i++) {
-    const t = i / lineCount
-    const offset = progress * w * 0.15
-    const x = w * t + Math.sin(progress * Math.PI * 2 + i) * 40 - offset
-    const alpha = 0.04 + t * 0.05
-
-    ctx.strokeStyle = `rgba(74,124,74,${alpha})`
-    ctx.beginPath()
-    ctx.moveTo(x, 0)
-    ctx.lineTo(x - w * 0.12, h)
-    ctx.stroke()
-  }
-
-  const horizonY = h * (0.62 + progress * 0.08)
-  const horizon = ctx.createLinearGradient(0, horizonY - h * 0.2, 0, h)
-  horizon.addColorStop(0, 'rgba(127,255,0,0)')
-  horizon.addColorStop(0.5, `rgba(127,255,0,${0.02 + progress * 0.02})`)
-  horizon.addColorStop(1, 'rgba(5,8,5,0)')
-  ctx.fillStyle = horizon
-  ctx.fillRect(0, horizonY - h * 0.2, w, h * 0.4)
-
-  const gridY = horizonY
-  ctx.strokeStyle = `rgba(45,90,39,${0.06 + progress * 0.04})`
-  for (let i = 0; i < 8; i++) {
-    const gx = w * (i / 7) + progress * 30
-    ctx.beginPath()
-    ctx.moveTo(gx, gridY)
-    ctx.lineTo(gx - w * 0.25, h)
-    ctx.stroke()
-  }
-  for (let i = 0; i < 5; i++) {
-    const gy = gridY + (h - gridY) * (i / 4)
-    ctx.beginPath()
-    ctx.moveTo(0, gy)
-    ctx.lineTo(w, gy + progress * 20)
-    ctx.stroke()
-  }
 }
 
 export function useScrollHero({ sectionRef, pinRef, canvasRef, isMobile }: Props) {

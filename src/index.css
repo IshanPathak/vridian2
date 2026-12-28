@@ -4,7 +4,7 @@
 
 :root {
   --acid: #7fff00;
-  --void: #050805;
+  --void: #000000;
   /* Height of the fixed header. Anchored sections stop below it. */
   --chrome: 72px;
 }
@@ -25,7 +25,8 @@ body {
   overflow-x: hidden;
   overflow-x: clip;
   background: var(--void);
-  color: #e8f0e8;
+  color: #f2f5ef;
+  -webkit-font-smoothing: antialiased;
   max-width: 100%;
 }
 
@@ -40,6 +41,7 @@ body {
 #gigs,
 #learn,
 #social,
+#about,
 #dfta-gigs,
 #dfta-chapters,
 #dfta-reel {
@@ -128,13 +130,82 @@ body::before {
   }
 }
 
-.vr-bio-head {
-  font-size: clamp(34px, 5.4vw, 88px);
-  max-width: 18ch;
-}
-
 .vr-row-head {
   font-size: clamp(30px, 4.6vw, 76px);
+}
+
+/* ── type ──────────────────────────────────────────────────── */
+
+/* Display face: Bricolage Grotesque, narrow and heavy, set tight. */
+.font-display {
+  font-weight: 700;
+  font-stretch: 78%;
+  letter-spacing: -0.03em;
+}
+
+/* ── glossy panels ─────────────────────────────────────────── */
+
+/* A lit glass surface on true black: a soft top-down sheen, a bright top
+   edge, and a deep shadow underneath. */
+.vr-glass {
+  position: relative;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.015) 38%, rgba(255, 255, 255, 0.01) 100%),
+    #060806;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.6),
+    0 30px 60px -28px rgba(0, 0, 0, 0.9),
+    0 0 80px -40px rgba(127, 255, 0, 0.25);
+}
+
+.vr-glass--lit {
+  border-color: rgba(127, 255, 0, 0.32);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 30px 60px -28px rgba(0, 0, 0, 0.9),
+    0 0 90px -30px rgba(127, 255, 0, 0.5);
+}
+
+/* Solid, glossy primary button. */
+.vr-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.4rem;
+  border-radius: 999px;
+  font-family: 'Archivo', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  white-space: nowrap;
+  color: #041000;
+  background: linear-gradient(180deg, #a6ff4d 0%, #7fff00 55%, #62d400 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 10px 30px -10px rgba(127, 255, 0, 0.6);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vr-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 14px 36px -10px rgba(127, 255, 0, 0.8);
+}
+
+.vr-btn--quiet {
+  color: #f2f5ef;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.vr-btn--quiet:hover {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 0 0 1px rgba(127, 255, 0, 0.4);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #7fff00;
+  outline-offset: 3px;
 }
 
 /* ── hero ASCII synth (components/AsciiField.tsx) ──────────── */

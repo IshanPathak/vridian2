@@ -56,7 +56,7 @@ export default function Hero({ isMobile }: Props) {
           <div
             className="absolute inset-0"
             style={{
-              background: 'radial-gradient(ellipse at 30% 50%, rgba(26,58,26,0.5) 0%, #050805 70%)',
+              background: 'radial-gradient(ellipse at 50% 50%, rgba(40,110,30,0.45) 0%, #000 70%)',
             }}
           />
         ) : (
@@ -68,8 +68,8 @@ export default function Hero({ isMobile }: Props) {
           className="absolute inset-0 pointer-events-none"
           style={{
             background: `
-              radial-gradient(ellipse at 50% 58%, rgba(5,8,5,0.05) 0%, rgba(5,8,5,0.55) 82%),
-              linear-gradient(to top, rgba(5,8,5,0.9) 0%, transparent 38%)
+              radial-gradient(ellipse at 50% 55%, transparent 0%, rgba(0,0,0,0.45) 85%),
+              linear-gradient(to top, #000 0%, transparent 30%)
             `,
           }}
         />
@@ -83,7 +83,7 @@ export default function Hero({ isMobile }: Props) {
                      flex flex-col items-center justify-center text-center px-[6vw]"
         >
           <h1
-            className="font-display leading-[0.85] tracking-wide text-white/90"
+            className="font-display leading-[0.85] text-white"
             style={{ fontSize: 'clamp(56px, 15vw, 240px)' }}
           >
             VRIDIAN

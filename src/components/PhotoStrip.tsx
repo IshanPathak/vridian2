@@ -22,7 +22,7 @@ function Shot({ src, caption, index }: { src: string; caption: string; index: nu
   return (
     <Tilt max={6} className="shrink-0 w-[68vw] sm:w-[46vw] lg:w-[32vw] max-w-[560px] aspect-[4/3]">
       <figure
-        className="relative w-full h-full border border-white/12 overflow-hidden bg-swamp/40"
+        className="relative w-full h-full rounded-2xl border border-white/10 overflow-hidden bg-white/[0.03]"
         data-cursor-label="Live"
       >
         {failed ? (
@@ -77,7 +77,7 @@ export default function PhotoStrip() {
         <div className="sticky top-0 h-[100svh] overflow-hidden flex flex-col justify-center">
           <div className="px-[6vw] flex items-baseline justify-between mb-8">
             <p className="font-mono text-[10px] tracking-[0.25em] uppercase text-acid/70">
-              04 ———— On stage
+              On stage
             </p>
             <p className="font-mono text-[10px] tracking-[0.25em] uppercase text-white/25 tabular-nums">
               {String(Math.min(SHOTS.length, Math.floor(p * SHOTS.length) + 1)).padStart(2, '0')} /{' '}

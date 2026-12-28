@@ -55,12 +55,12 @@ function GigRow({
         if (poster) onHoverPoster(poster, e.clientX, e.clientY)
       }}
       onMouseLeave={() => onHoverPoster(null, 0, 0)}
-      className={`grid grid-cols-[minmax(72px,auto)_minmax(0,1fr)_auto] items-center gap-3 sm:gap-6
-                  py-4 sm:py-5 border-b border-green-dark transition-colors duration-300 hover:border-acid-dim
-                  ${ev.past ? 'opacity-45' : 'opacity-100'}
+      className={`grid grid-cols-[84px_minmax(0,1fr)_auto] sm:grid-cols-[104px_minmax(0,1fr)_auto] items-center gap-3 sm:gap-6
+                  px-4 sm:px-6 py-4 border-b border-white/[0.07] last:border-b-0
+                  ${ev.past ? 'opacity-60' : 'opacity-100'}
                   ${poster ? 'cursor-none' : ''}`}
     >
-      <span className="font-mono text-[11px] sm:text-xs text-green-muted tabular-nums text-left shrink-0">
+      <span className="font-mono text-[11px] sm:text-xs text-green-muted tabular-nums text-left whitespace-nowrap">
         {formatGigDate(ev.date)}
       </span>
       <div className="min-w-0 text-left overflow-hidden">
@@ -87,16 +87,18 @@ function GigRow({
             Tickets
           </a>
         )}
-        <span
-          className={`font-mono text-[10px] tracking-widest uppercase px-2 py-1.5 border whitespace-nowrap
-                      ${ev.past ? 'text-green-dark border-green-dark/40' : 'text-acid border-acid/30'}`}
-        >
-          {ev.past ? 'Past' : 'Upcoming'}
-        </span>
+        {!ev.past && (
+          <span className="font-mono text-[10px] tracking-widest uppercase px-2.5 py-1 rounded-full border border-acid/30 text-acid whitespace-nowrap">
+            Upcoming
+          </span>
+        )}
       </div>
     </motion.div>
   )
 }
+
+/** Past dates shown before the visitor asks for the rest. */
+const PAST_SHOWN = 3
 
 /** The one thing a visitor wants first: when and where is the next show. */
 function NextUp({ gig, booking }: { gig?: Gig; booking: string }) {
@@ -104,7 +106,7 @@ function NextUp({ gig, booking }: { gig?: Gig; booking: string }) {
 
   if (!gig) {
     return (
-      <div className="w-full border border-dashed border-white/15 px-5 sm:px-8 py-8 sm:py-10 mb-10 sm:mb-12">
+      <div className="vr-glass w-full px-5 sm:px-8 py-8 sm:py-10 mb-6">
         <p className="font-mono text-[10px] tracking-[0.25em] uppercase text-acid/70 mb-4">
           Next up
         </p>
@@ -135,7 +137,7 @@ function NextUp({ gig, booking }: { gig?: Gig; booking: string }) {
       whileInView={{ y: 0, opacity: 1 }}
       viewport={{ once: true, amount: 0.3 }}
       transition={{ duration: 0.7 }}
-      className="w-full border border-acid/35 px-5 sm:px-8 py-7 sm:py-9 mb-10 sm:mb-12
+      className="vr-glass vr-glass--lit w-full px-5 sm:px-8 py-7 sm:py-9 mb-6
                  grid grid-cols-1 sm:grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-5 sm:gap-8 text-left"
     >
       <div>
@@ -167,11 +169,9 @@ function NextUp({ gig, booking }: { gig?: Gig; booking: string }) {
           target="_blank"
           rel="noopener noreferrer"
           data-cursor-label="Open"
-          className="justify-self-start sm:justify-self-end font-mono text-[11px] tracking-[0.2em] uppercase
-                     px-6 py-3 border border-acid text-acid hover:bg-acid hover:text-void
-                     transition-colors duration-300 whitespace-nowrap"
+          className="vr-btn justify-self-start sm:justify-self-end"
         >
-          Tickets →
+          Get tickets
         </a>
       )}
     </motion.div>
@@ -182,6 +182,7 @@ export default function Gigs() {
   const { content } = useContent()
   const [hover, setHover] = useState<{ poster: DftaPoster; x: number; y: number } | null>(null)
   const pos = useRef({ x: 0, y: 0 })
+  const [showAllPast, setShowAllPast] = useState(false)
 
   const { upcoming, past } = useMemo(() => {
     const byDateAsc = (a: Gig, b: Gig) =>
@@ -213,7 +214,7 @@ export default function Gigs() {
 
       <div className="relative z-10 mx-auto w-full max-w-3xl flex flex-col items-center text-center min-w-0">
         <span className="block font-mono text-[10px] tracking-[0.22em] sm:tracking-[0.25em] uppercase text-acid/70 mb-4 sm:mb-5">
-          01 ———— Dates
+          Dates
         </span>
         <h2
           className="font-display text-white/90 leading-[0.9] mb-10 sm:mb-12"
@@ -224,9 +225,9 @@ export default function Gigs() {
 
         <NextUp gig={upcoming[0]} booking={content.artist.booking} />
 
-        <div className="w-full min-w-0 border-t border-green-dark">
+        <div className="vr-glass w-full min-w-0 overflow-hidden">
           {upcoming.length === 0 && past.length === 0 ? (
-            <p className="font-mono text-[11px] tracking-widest uppercase text-green-muted py-8 border-b border-green-dark">
+            <p className="font-mono text-[11px] tracking-widest uppercase text-green-muted py-8">
               No gigs listed
             </p>
           ) : (
@@ -243,10 +244,10 @@ export default function Gigs() {
 
               {past.length > 0 && (
                 <>
-                  <p className="font-mono text-[10px] tracking-[0.22em] sm:tracking-[0.25em] uppercase text-green-dark pt-8 sm:pt-10 pb-3 sm:pb-4">
-                    Past
+                  <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-white/35 text-left px-4 sm:px-6 pt-5 pb-2">
+                    Past dates
                   </p>
-                  {past.map((ev, i) => (
+                  {(showAllPast ? past : past.slice(0, PAST_SHOWN)).map((ev, i) => (
                     <GigRow
                       key={ev.date + ev.venue}
                       ev={ev}
@@ -254,6 +255,18 @@ export default function Gigs() {
                       onHoverPoster={() => {}}
                     />
                   ))}
+                  {past.length > PAST_SHOWN && (
+                    <button
+                      type="button"
+                      onClick={() => setShowAllPast((v) => !v)}
+                      aria-expanded={showAllPast}
+                      className="w-full px-4 sm:px-6 py-4 border-t border-white/[0.07] text-left
+                                 font-mono text-[10px] tracking-[0.18em] uppercase
+                                 text-white/50 hover:text-acid transition-colors"
+                    >
+                      {showAllPast ? 'Show fewer' : `Show all ${past.length} past dates`}
+                    </button>
+                  )}
                 </>
               )}
             </>

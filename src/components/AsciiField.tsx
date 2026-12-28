@@ -122,7 +122,7 @@ const BARS: (number | [number, number] | null)[][] = [
 /** One low note under each half bar. */
 const BASS = [2, 2, 0, 0]
 
-const INK = 'rgba(104,176,92,0.56)'
+const INK = 'rgba(132,210,112,0.62)'
 const HOT = '127,255,0'
 
 interface Props {

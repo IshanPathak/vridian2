@@ -22,10 +22,10 @@ export default function MixCard({ mix, active, onSelect, index = 0 }: Props) {
         <button
           type="button"
           onClick={onSelect}
-          className={`w-full text-left border overflow-hidden transition-all duration-300
+          className={`w-full text-left border rounded-2xl overflow-hidden transition-all duration-300
             ${active
               ? 'border-acid shadow-[0_0_24px_rgba(127,255,0,0.12)]'
-              : 'border-green-dark hover:border-acid/50'
+              : 'border-white/10 hover:border-acid/50 shadow-[inset_0_1px_0_rgba(255,255,255,0.14)]'
             }`}
         >
           <div className="relative aspect-square bg-deep overflow-hidden">

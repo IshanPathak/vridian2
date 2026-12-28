@@ -114,7 +114,7 @@ function Row({ release, index, fade, register }: RowProps) {
             target="_blank"
             rel="noreferrer"
             data-cursor-label="Open"
-            className="relative block w-full h-full overflow-hidden border border-white/12
+            className="relative block w-full h-full overflow-hidden rounded-2xl border border-white/12
                        transition-colors duration-300 hover:border-acid/50"
           >
             <Artwork release={release} />
@@ -268,7 +268,7 @@ export default function Discography() {
       <div className="px-[6vw] pt-[14vh] pb-12 flex items-end justify-between gap-6 flex-wrap">
         <div>
           <p className="font-mono text-[10px] tracking-[0.25em] uppercase text-acid/70 mb-5">
-            02 ———— Records
+            Records
           </p>
           <h2
             className="font-display text-white/95 leading-[0.9] tracking-tight"

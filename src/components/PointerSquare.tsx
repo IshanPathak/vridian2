@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 
-const SEGMENTS = 20
-const HEAD_SIZE = 26
-const TAIL_SIZE = 5
+const SEGMENTS = 6
+const HEAD_SIZE = 12
+const TAIL_SIZE = 3
 /** Lag per link. Lower = longer, looser tail. */
 const CHASE = 0.44
 
